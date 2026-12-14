@@ -12,7 +12,7 @@ Zwei Testrunden: ein **interner Test** durch das Team während der Entwicklung u
 |---|---|---|
 | Datum | 24.11.2026 (Elektronik), 01.–14.12.2026 (Drucke V5–V9) | 15.12.2026 |
 | Gerät | Elektronik-Testaufbau 2.0.0; gedruckte Gehäuse V5–V9 | Prototyp V9 |
-| Testpersonen | Team (Nick, Rasmus, Ahmad) | _noch eintragen: Anzahl, Hintergrund (z. B. Studierende, Mitarbeitende, Besucher)_ |
+| Testpersonen | Team (Nick Roschat, Rasmus Ladewig, Ahmad Ayoub) | _noch eintragen: Anzahl, Hintergrund (z. B. Studierende, Mitarbeitende, Besucher)_ |
 | Objekt | Gedruckter Text und Gegenstände in ≈ 6 cm Abstand | _noch eintragen (z. B. Ohrmodell, gedrucktes „Trommelfell“)_ |
 | Aufgaben | Einschalten, Offline-Foto aufnehmen, WLAN-Modus starten, Fotos importieren, Gehäuse montieren und demontieren | 1. Einschalten · 2. Ohrtrichter aufsetzen · 3. Foto vom „Trommelfell“ aufnehmen · 4. Kopfeinheit öffnen (Bajonett) und wieder schließen · 5. Sagen, was man ändern würde |
 | Beobachtung | Notizen, Fotos, Firmware-Log | Lautes Denken, Notizen durch ein Teammitglied, kurzer Fragebogen (1–5) |

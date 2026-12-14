@@ -35,11 +35,11 @@ Warum das digitale Otoskop so aussieht, was wir ausprobiert und verworfen haben 
 | Konzept | 16.10.2026 | Anforderungsliste, Gesamtfunktion | Ahmad, Team |
 | Kick-off | 18.10.2026 | Videokonferenz im Team: Teile bestellen; Plan – gedrucktes Standard-Otoskop bis 23.10., Elektronikskelett bis 26.10., erste Vorstellung am 27.10. | Team |
 | Elektronik V1 | 18.10.2026 | Stückliste und Bestellung (XIAO ESP32-S3 Sense, 14500, LEDs, MOSFET) | Nick |
-| Griff FreeCAD | 06.–18.11.2026 | Griff mit integriertem Auslöser („Griff mit Auslöser“), technische Zeichnung | Ahmad |
+| Griff FreeCAD | 06.–18.11.2026 | Griff mit integriertem Auslöser („Griff mit Auslöser“) | Ahmad |
 | Software 1.5 / 1.6 | 08.–10.11.2026 | Firmware und Desktop-App, erste Releases | Nick |
 | Gehäuse V1–V3 | 19.–23.11.2026 | Erstes digitales Gehäuse in Fusion: Glia-Konus, ESP-Kammer mit Auflageleisten, Kameraträger mit LED-Ring, Rückdeckel, Griff mit Akku, Taster und Wippschalter | Rasmus |
 | Gehäuse V4 | 23./24.11.2026 | Lötfenster für die LEDs, Schnapphaken am Rückdeckel; erster Upload auf GitHub | Rasmus |
-| Hardwaretest 2.0.0 | 24.11.2026 | Erster kompletter Testaufbau: Offline-Fotos mit Akku, WLAN-Modus, SD-Import | Nick |
+| Hardwaretest 2.0.0 | 24.11.2026 | Erster kompletter Testaufbau: Offline-Fotos mit Akku, WLAN-Modus, SD-Import | Nick, Rasmus, Ahmad |
 | Gehäuse V5 | 01.12.2026 | Kabelkanal im Kopf, größerer Griff-Innenraum mit Platz für die Antenne, Taster von innen eingerastet | Rasmus |
 | Gehäuse V6 | 01.12.2026 | **Lichtring direkt hinter dem Ohrtrichter**, Zierring „TEAM 1 · HS FLENSBURG“ | Rasmus |
 | Gehäuse V7 | 01.12.2026 | Griff 7,5 mm länger, Tasterhalter als Einsteckteil, **Dockingstation** | Rasmus |
@@ -85,9 +85,9 @@ Kurzliste – Details und Lösungsvorschläge in [ISSUES_V2_de.md](ISSUES_V2_de.
 
 | Name | Aufgaben |
 |---|---|
-| **Rasmus Ladewig** ([Rassi911](https://github.com/Rassi911)) | Gehäusekonstruktion in Fusion (digitales Gehäuse V1–V9: Kopf, Kameraträger, Lichtring, Chassis, Hülle, Bajonett, Dockingstation, Streulichtblenden, Ohrtrichter), Druckvorbereitung, Renderings, Montagedokumentation, Struktur des Repositorys |
-| **Nick** ([nroschat](https://github.com/nroschat)) | Elektronikkonzept und Stückliste, Schaltplan, Firmware (Offline-/WLAN-Modus, LED-Dimmung, Ladeerkennung), Desktop-App (macOS/Windows), Hardwaretests, Feedback zu den gedruckten Prototypen |
-| **Ahmad** ([ahmadeos](https://github.com/ahmadeos)) | Anforderungsliste und Gesamtfunktion (16.10.), erster Griffentwurf mit integriertem Auslöser in FreeCAD, technische Zeichnung |
+| **Rasmus Ladewig** ([Rassi911](https://github.com/Rassi911)) | Gehäusekonstruktion in Fusion (digitales Gehäuse V1–V9: Kopf, Kameraträger, Lichtring, Chassis, Hülle, Bajonett, Dockingstation, Streulichtblenden, Ohrtrichter), Druckvorbereitung, Hardwaretests, Renderings, Montagedokumentation, Struktur des Repositorys |
+| **Nick Roschat** ([nroschat](https://github.com/nroschat)) | Elektronikkonzept und Stückliste, Schaltplan, Firmware (Offline-/WLAN-Modus, LED-Dimmung, Ladeerkennung), Desktop-App (macOS/Windows), Hardwaretests, Feedback zu den gedruckten Prototypen |
+| **Ahmad Ayoub** ([ahmadeos](https://github.com/ahmadeos)) | Anforderungsliste und Gesamtfunktion (16.10.), erster Griffentwurf mit integriertem Auslöser in FreeCAD, Hardwaretests |
 | **Team** | Konzeptentscheidungen, Nutzertest, Präsentation |
 
 ## 7. Quellen

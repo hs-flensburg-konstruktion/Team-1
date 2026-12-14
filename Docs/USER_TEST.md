@@ -12,7 +12,7 @@ Two test rounds: an **internal test** by the team during development and an **ex
 |---|---|---|
 | Date | 24.11.2026 (electronics), 01.–14.12.2026 (prints V5–V9) | 15.12.2026 |
 | Device | Electronics test setup 2.0.0; printed housings V5–V9 | Prototype V9 |
-| Testers | Team (Nick, Rasmus, Ahmad) | _to be filled in: number of testers, background (e.g. students, staff, visitors)_ |
+| Testers | Team (Nick Roschat, Rasmus Ladewig, Ahmad Ayoub) | _to be filled in: number of testers, background (e.g. students, staff, visitors)_ |
 | Object | Printed text and objects at ≈ 6 cm | _to be filled in (e.g. ear model, printed "ear drum" target)_ |
 | Tasks | Switch on, take an offline photo, start Wi-Fi mode, import photos, assemble and disassemble the housing | 1. Switch on · 2. Put on a speculum · 3. Take a photo of the "ear drum" · 4. Open the head unit (bayonet) and close it again · 5. Tell us what you would change |
 | Observation | Notes, photos, firmware log | Think-aloud, notes by one team member, short questionnaire (1–5) |

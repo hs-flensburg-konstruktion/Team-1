@@ -11,7 +11,7 @@
 | [ISSUES_V2.md](ISSUES_V2.md) | Open issues and ideas for version 2.0 |
 | [Requirements/](Requirements/README.md) | Requirements list (EN/DE) and function structure |
 | [Electronics/](Electronics/README.md) | Pin map and wiring overview (full schematic in [`../software/hardware`](../software/hardware/README.md)) |
-| [Drawings/](Drawings) | Technical drawing of the first FreeCAD handle (Ahmad, 08.11.2026) |
+| [Drawings/](Drawings) | Technical drawing of the first FreeCAD handle (08.11.2026) |
 | [firmware_snippets/](firmware_snippets) | Camera exposure settings (proposal for firmware 2.1) |
 | [de/](de/CAD_Montage_V9_de.md) | Detailed German design notes for housing V9 |
 | [archive/](archive) | Superseded documents (first shopping list V1, 18.10.2026) |

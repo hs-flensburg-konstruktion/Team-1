@@ -35,11 +35,11 @@ Why the digital otoscope looks the way it does, what we tried and dropped, and w
 | Concept | 16.10.2026 | Requirements list, overall function | Ahmad, team |
 | Kick-off | 18.10.2026 | Team video call: order parts; plan – printed standard otoscope by 23.10., electronics skeleton by 26.10., first presentation 27.10. | Team |
 | Electronics V1 | 18.10.2026 | Parts list and order (XIAO ESP32-S3 Sense, 14500, LEDs, MOSFET) | Nick |
-| Handle FreeCAD | 06.–18.11.2026 | Handle with integrated shutter button ("Griff mit Auslöser"), technical drawing | Ahmad |
+| Handle FreeCAD | 06.–18.11.2026 | Handle with integrated shutter button ("Griff mit Auslöser") | Ahmad |
 | Software 1.5 / 1.6 | 08.–10.11.2026 | Firmware and desktop app, first releases | Nick |
 | Housing V1–V3 | 19.–23.11.2026 | First digital housing in Fusion: Glia cone, ESP compartment with support ledges, camera carrier with LED ring, back cover, handle with battery, button and rocker switch | Rasmus |
 | Housing V4 | 23./24.11.2026 | Solder windows for the LEDs, snap hooks on the back cover; first upload to GitHub | Rasmus |
-| Hardware test 2.0.0 | 24.11.2026 | First complete test setup: offline photos on battery, Wi-Fi mode, SD import | Nick |
+| Hardware test 2.0.0 | 24.11.2026 | First complete test setup: offline photos on battery, Wi-Fi mode, SD import | Nick, Rasmus, Ahmad |
 | Housing V5 | 01.12.2026 | Cable channel in the head, larger handle interior with space for the antenna, button snapped in from inside | Rasmus |
 | Housing V6 | 01.12.2026 | **Light ring directly behind the speculum**, trim ring "TEAM 1 · HS FLENSBURG" | Rasmus |
 | Housing V7 | 01.12.2026 | Handle 7.5 mm longer, button holder as insert, **docking station** | Rasmus |
@@ -85,9 +85,9 @@ Short list – details and proposed solutions in [ISSUES_V2.md](ISSUES_V2.md).
 
 | Member | Tasks |
 |---|---|
-| **Rasmus Ladewig** ([Rassi911](https://github.com/Rassi911)) | Housing design in Fusion (digital housing V1–V9: head, camera carrier, light ring, chassis, sleeve, bayonet, dock, light shields, specula), print preparation, renders, assembly documentation, repository structure |
-| **Nick** ([nroschat](https://github.com/nroschat)) | Electronics concept and parts list, schematic, firmware (offline/Wi-Fi modes, LED dimming, charge detection), desktop app (macOS/Windows), hardware tests, feedback on the printed prototypes |
-| **Ahmad** ([ahmadeos](https://github.com/ahmadeos)) | Requirements list and overall function (16.10.), first handle redesign with integrated shutter button in FreeCAD, technical drawing |
+| **Rasmus Ladewig** ([Rassi911](https://github.com/Rassi911)) | Housing design in Fusion (digital housing V1–V9: head, camera carrier, light ring, chassis, sleeve, bayonet, dock, light shields, specula), print preparation, hardware tests, renders, assembly documentation, repository structure |
+| **Nick Roschat** ([nroschat](https://github.com/nroschat)) | Electronics concept and parts list, schematic, firmware (offline/Wi-Fi modes, LED dimming, charge detection), desktop app (macOS/Windows), hardware tests, feedback on the printed prototypes |
+| **Ahmad Ayoub** ([ahmadeos](https://github.com/ahmadeos)) | Requirements list and overall function (16.10.), first handle redesign with integrated shutter button in FreeCAD, hardware tests |
 | **Team** | Concept decisions, user test, presentation |
 
 ## 7. Sources

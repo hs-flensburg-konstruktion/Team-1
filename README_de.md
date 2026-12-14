@@ -154,9 +154,9 @@ Warum das Otoskop so aussieht, welche Ideen unterwegs gescheitert sind („Hall 
 
 | Name | GitHub | Hauptaufgaben |
 |---|---|---|
-| Rasmus Ladewig | [Rassi911](https://github.com/Rassi911) | Gehäuse-CAD (digitales Otoskop V1–V9), Drucktests, Repository und Dokumentation |
-| Nick | [nroschat](https://github.com/nroschat) | Elektronik, Firmware, Desktop-App, Stückliste, Hardwaretests und Feedback zu den Drucken |
-| Ahmad | [ahmadeos](https://github.com/ahmadeos) | Anforderungsliste, Funktionsstruktur, erster Griffentwurf mit Auslöser (FreeCAD) und technische Zeichnung |
+| Rasmus Ladewig | [Rassi911](https://github.com/Rassi911) | Gehäuse-CAD (digitales Otoskop V1–V9), Drucktests, Hardwaretests, Repository und Dokumentation |
+| Nick Roschat | [nroschat](https://github.com/nroschat) | Elektronik, Firmware, Desktop-App, Stückliste, Hardwaretests und Feedback zu den Drucken |
+| Ahmad Ayoub | [ahmadeos](https://github.com/ahmadeos) | Anforderungsliste, Funktionsstruktur, erster Griffentwurf mit Auslöser (FreeCAD), Hardwaretests |
 
 Ausführliche Aufgabenteilung: [Design-Begründung – Team und Aufgabenteilung](Docs/DESIGN_RATIONALE_de.md#6-team-und-aufgabenteilung).
 

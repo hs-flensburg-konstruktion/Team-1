@@ -154,9 +154,9 @@ Why the otoscope looks the way it does, which ideas failed on the way ("Hall of 
 
 | Member | GitHub | Main responsibility |
 |---|---|---|
-| Rasmus Ladewig | [Rassi911](https://github.com/Rassi911) | Housing CAD (digital otoscope V1–V9), print tests, repository and documentation |
-| Nick | [nroschat](https://github.com/nroschat) | Electronics, firmware, desktop app, parts list, hardware tests and feedback on prints |
-| Ahmad | [ahmadeos](https://github.com/ahmadeos) | Requirements list, function structure, first handle redesign with shutter button (FreeCAD) and technical drawing |
+| Rasmus Ladewig | [Rassi911](https://github.com/Rassi911) | Housing CAD (digital otoscope V1–V9), print tests, hardware tests, repository and documentation |
+| Nick Roschat | [nroschat](https://github.com/nroschat) | Electronics, firmware, desktop app, parts list, hardware tests and feedback on prints |
+| Ahmad Ayoub | [ahmadeos](https://github.com/ahmadeos) | Requirements list, function structure, first handle redesign with shutter button (FreeCAD), hardware tests |
 
 Detailed task split: [Design rationale – team and task split](Docs/DESIGN_RATIONALE.md#6-team-and-task-split).
 

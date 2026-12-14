@@ -1,3 +1,5 @@
+<p align="right"><b>🇬🇧 English</b> | <a href="README_de.md">🇩🇪 Deutsch</a></p>
+
 # Digital Otoscope – Team 1 (HS Flensburg)
 
 **An open-source, low-cost digital otoscope based on the [GliaX Otoscope](https://github.com/GliaX/Otoscope).**
@@ -86,6 +88,7 @@ Software and firmware details: [software/README.md](software/README.md).
 
 ```
 ├── README.md            ← you are here
+├── README_de.md         ← German version of this page
 ├── LICENSE              ← hardware licence (TAPR OHL v1.0, inherited from GliaX)
 ├── LICENSES/            ← CC BY-SA 4.0 for documentation and images
 ├── CAD/                 ← editable source (Fusion 360 .f3d) + STEP (assembly and every part) + archive

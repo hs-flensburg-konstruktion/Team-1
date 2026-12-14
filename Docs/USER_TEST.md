@@ -1,3 +1,5 @@
+<p align="right"><b>🇬🇧 English</b> | <a href="USER_TEST_de.md">🇩🇪 Deutsch</a></p>
+
 # User test
 
 Two test rounds: an **internal test** by the team during development and an **external test** with people who had never seen the device (Maker fair, 15.12.2026).

@@ -1,3 +1,5 @@
+<p align="right"><b>🇬🇧 English</b> | <a href="README_de.md">🇩🇪 Deutsch</a></p>
+
 # Electronics – overview
 
 The complete schematic, wire list and net list are generated from one source and live with the firmware:

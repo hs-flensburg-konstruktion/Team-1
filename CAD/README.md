@@ -1,3 +1,5 @@
+<p align="right"><b>🇬🇧 English</b> | <a href="README_de.md">🇩🇪 Deutsch</a></p>
+
 # CAD
 
 All housing parts were designed in **Autodesk Fusion** (cloud document `Otoskop_Team1_V.9`, project folder "Otoskop_Konstruktion 3").
@@ -5,7 +7,7 @@ The design is derived from the [GliaX Otoscope](https://github.com/GliaX/Otoscop
 
 | Folder | Content | Use it for |
 |---|---|---|
-| [`Fusion360/`](Fusion360) | `Otoskop_Team1_V9.f3d` – complete, editable design with timeline, all components, appearances and the reference components (electronics) | Editing in Fusion: *File → Open → Open from my computer* |
+| [`Fusion/`](Fusion) | `Otoskop_Team1_V9.f3d` – complete, editable design with timeline, all components, appearances and the reference components (electronics) | Editing in Fusion: *File → Open → Open from my computer* |
 | [`STEP/`](STEP) | `Otoskop_Team1_V9_assembly.step` – complete assembly incl. electronics placeholders | Any other CAD (FreeCAD, SolidWorks, Onshape, Solid Edge) |
 | [`STEP/parts/`](STEP/parts) | One STEP file per printed part | Editing single parts in other CAD tools |
 | [`archive/`](archive) | Earlier states, kept for traceability (see below) | History only – do not print |

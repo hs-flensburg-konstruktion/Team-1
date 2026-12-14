@@ -1,3 +1,5 @@
+<p align="right"><b>🇬🇧 English</b> | <a href="README_de.md">🇩🇪 Deutsch</a></p>
+
 # Images
 
 | Folder | Content |

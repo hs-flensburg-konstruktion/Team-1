@@ -91,7 +91,7 @@ Software and firmware details: [software/README.md](software/README.md).
 ├── README_de.md         ← German version of this page
 ├── LICENSE              ← hardware licence (TAPR OHL v1.0, inherited from GliaX)
 ├── LICENSES/            ← CC BY-SA 4.0 for documentation and images
-├── CAD/                 ← editable source (Fusion 360 .f3d) + STEP (assembly and every part) + archive
+├── CAD/                 ← editable source (Fusion .f3d) + STEP (assembly and every part) + archive
 ├── Printfiles/          ← STL per part + ready-to-print 3MF plates (Bambu Lab, 256 × 256 mm)
 ├── Docs/                ← BOM, assembly guide, design rationale, user test, requirements, issues
 │   ├── BOM.md / BOM.csv
@@ -135,6 +135,8 @@ Software and firmware details: [software/README.md](software/README.md).
 
 Full, revised requirements list with all values: [Docs/Requirements/Requirements_List.md](Docs/Requirements/Requirements_List.md) (German PDF: [Anforderungsliste V2](Docs/Requirements/Anforderungsliste_Otoskop_Gruppe1_V2.pdf)).
 Function structure: [Docs/Requirements](Docs/Requirements/README.md).
+
+_Every document is available in English and German – switch at the top right of each page._
 
 ## User test
 

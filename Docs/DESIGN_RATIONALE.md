@@ -1,3 +1,5 @@
+<p align="right"><b>🇬🇧 English</b> | <a href="DESIGN_RATIONALE_de.md">🇩🇪 Deutsch</a></p>
+
 # Design rationale
 
 Why the digital otoscope looks the way it does, what we tried and dropped, and what is still open.

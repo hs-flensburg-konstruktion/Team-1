@@ -1,3 +1,5 @@
+<p align="right"><b>🇬🇧 English</b> | <a href="ISSUES_V2_de.md">🇩🇪 Deutsch</a></p>
+
 # Open issues and ideas for version 2.0
 
 Known weaknesses of V9, found in the internal test, in the design review and in the user test.

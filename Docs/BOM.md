@@ -1,3 +1,5 @@
+<p align="right"><b>🇬🇧 English</b> | <a href="BOM_de.md">🇩🇪 Deutsch</a></p>
+
 # Bill of materials (BOM)
 
 **Version:** V9 · **Prices:** gross, EUR, without shipping · Reichelt prices as of 18.10.2026 (see [`archive/HARDWARE_V1_shopping_list_de.md`](archive/HARDWARE_V1_shopping_list_de.md)). Prices marked *estimated* are typical retail prices, not quotes.

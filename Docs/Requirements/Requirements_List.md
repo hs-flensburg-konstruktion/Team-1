@@ -1,3 +1,5 @@
+<p align="right"><b>🇬🇧 English</b> | <a href="Anforderungsliste.md">🇩🇪 Deutsch</a></p>
+
 # Requirements list (revised)
 
 **Digital all-in-one otoscope – Team 1** · Konstruktion 3, WS 2026/27, HS Flensburg · Method: VDI 2221

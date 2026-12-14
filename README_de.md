@@ -16,7 +16,7 @@ Es ergänzt das Glia-Design um Kamera, LED-Beleuchtung, Akku sowie Bildspeicheru
 
 > **Hochschulprototyp** (Konstruktion 3, Wintersemester 2026/27, Prof. Dr.-Ing. Manuel Moritz). Kein Medizinprodukt. Nicht zur Untersuchung von Patienten zugelassen.
 
-> Die ausführliche Dokumentation (Stückliste, Montageanleitung, Design-Begründung, Nutzertest) ist auf Englisch. Deutsche Unterlagen: [Anforderungsliste](Docs/Requirements/Anforderungsliste_Otoskop_Gruppe1_V2.pdf), [Funktionsstruktur](Docs/Requirements/Funktionsstruktur_DE.png), [Konstruktion & Montage V9](Docs/de/CAD_Montage_V9_de.md), [Bedienungsanleitung](software/docs/BEDIENUNG_2.0.0.md).
+> Jedes Dokument gibt es auf Englisch und Deutsch – oben rechts auf jeder Seite umschalten.
 
 ---
 
@@ -93,14 +93,14 @@ Details zu Software und Firmware: [software/README.md](software/README.md).
 ├── README_de.md         ← diese Seite
 ├── LICENSE              ← Hardware-Lizenz (TAPR OHL v1.0, übernommen von GliaX)
 ├── LICENSES/            ← CC BY-SA 4.0 für Dokumentation und Bilder
-├── CAD/                 ← bearbeitbare Quelle (Fusion 360 .f3d) + STEP (Baugruppe und jedes Teil) + Archiv
+├── CAD/                 ← bearbeitbare Quelle (Fusion .f3d) + STEP (Baugruppe und jedes Teil) + Archiv
 ├── Printfiles/          ← STL pro Teil + fertige 3MF-Druckplatten (Bambu Lab, 256 × 256 mm)
 ├── Docs/                ← Stückliste, Montageanleitung, Design-Begründung, Nutzertest, Anforderungen, Issues
-│   ├── BOM.md / BOM.csv
-│   ├── ASSEMBLY.md
-│   ├── DESIGN_RATIONALE.md
-│   ├── USER_TEST.md
-│   ├── ISSUES_V2.md
+│   ├── BOM.md / BOM_de.md / BOM.csv
+│   ├── ASSEMBLY.md / ASSEMBLY_de.md
+│   ├── DESIGN_RATIONALE.md / _de.md
+│   ├── USER_TEST.md / _de.md
+│   ├── ISSUES_V2.md / _de.md
 │   ├── Requirements/    ← Anforderungsliste (EN + DE) und Funktionsstruktur
 │   ├── Electronics/     ← Pinbelegung und Verdrahtung
 │   ├── Drawings/        ← technische Zeichnungen
@@ -114,12 +114,12 @@ Details zu Software und Firmware: [software/README.md](software/README.md).
 
 | Schritt | Was | Wo |
 |---|---|---|
-| 1 | Bauteile kaufen (≈ 27 € inkl. Filament) | [Docs/BOM.md](Docs/BOM.md) |
-| 2 | Teile drucken (PETG + etwas TPU) | [Printfiles/README.md](Printfiles/README.md) |
-| 3 | Elektronik löten und verdrahten | [Docs/Electronics/README.md](Docs/Electronics/README.md), [software/hardware](software/hardware/README.md) |
-| 4 | Montieren (ca. 1 Stunde) | [Docs/ASSEMBLY.md](Docs/ASSEMBLY.md), deutsch: [Docs/de/CAD_Montage_V9_de.md](Docs/de/CAD_Montage_V9_de.md) |
+| 1 | Bauteile kaufen (≈ 27 € inkl. Filament) | [Docs/BOM_de.md](Docs/BOM_de.md) |
+| 2 | Teile drucken (PETG + etwas TPU) | [Printfiles/README_de.md](Printfiles/README_de.md) |
+| 3 | Elektronik löten und verdrahten | [Docs/Electronics/README_de.md](Docs/Electronics/README_de.md), [software/hardware](software/hardware/README.md) |
+| 4 | Montieren (ca. 1 Stunde) | [Docs/ASSEMBLY_de.md](Docs/ASSEMBLY_de.md) |
 | 5 | Firmware aufspielen und App installieren | [software/README.md](software/README.md) |
-| 6 | Kamerafokus und Belichtung einstellen | [Docs/ASSEMBLY.md – Image quality](Docs/ASSEMBLY.md#9-image-quality-focus-and-exposure) |
+| 6 | Kamerafokus und Belichtung einstellen | [Docs/ASSEMBLY_de.md – Bildqualität](Docs/ASSEMBLY_de.md#9-bildqualität-fokus-und-belichtung) |
 
 ## Kennwerte und Anforderungen
 
@@ -135,16 +135,16 @@ Details zu Software und Firmware: [software/README.md](software/README.md).
 | Fügetechnik | Schnapphaken, Bajonett, Pressungen – kein Kleber | nur lösbar | ✅ |
 | Bauteilkosten | ≈ 27 € (+ microSD) | ≤ 12 € | ❌ |
 
-Vollständige, überarbeitete Anforderungsliste: [Anforderungsliste Rev. 2 (PDF)](Docs/Requirements/Anforderungsliste_Otoskop_Gruppe1_V2.pdf) · englisch: [Requirements_List.md](Docs/Requirements/Requirements_List.md).
-Funktionsstruktur: [Funktionsstruktur_DE.png](Docs/Requirements/Funktionsstruktur_DE.png).
+Vollständige, überarbeitete Anforderungsliste: [Anforderungsliste Rev. 2 (PDF)](Docs/Requirements/Anforderungsliste_Otoskop_Gruppe1_V2.pdf) · als Tabelle: [Anforderungsliste.md](Docs/Requirements/Anforderungsliste.md).
+Funktionsstruktur: [Docs/Requirements](Docs/Requirements/README_de.md).
 
 ## Nutzertest
 
-Testaufbau, was funktioniert, Stolpersteine und die daraus abgeleiteten Änderungen: **[Docs/USER_TEST.md](Docs/USER_TEST.md)**. Offene Punkte für Version 2.0 stehen in **[Docs/ISSUES_V2.md](Docs/ISSUES_V2.md)**.
+Testaufbau, was funktioniert, Stolpersteine und die daraus abgeleiteten Änderungen: **[Docs/USER_TEST_de.md](Docs/USER_TEST_de.md)**. Offene Punkte für Version 2.0 stehen in **[Docs/ISSUES_V2_de.md](Docs/ISSUES_V2_de.md)**.
 
 ## Design-Begründung und bekannte Schwächen
 
-Warum das Otoskop so aussieht, welche Ideen unterwegs gescheitert sind („Hall of Fail“) und was noch offen ist: **[Docs/DESIGN_RATIONALE.md](Docs/DESIGN_RATIONALE.md)**.
+Warum das Otoskop so aussieht, welche Ideen unterwegs gescheitert sind („Hall of Fail“) und was noch offen ist: **[Docs/DESIGN_RATIONALE_de.md](Docs/DESIGN_RATIONALE_de.md)**.
 
 | V4 (24.11.) | V6 Lichtring (01.12.) | V7 Dockingstation (01.12.) | V9 (14.12.) |
 |---|---|---|---|
@@ -158,7 +158,7 @@ Warum das Otoskop so aussieht, welche Ideen unterwegs gescheitert sind („Hall 
 | Nick | [nroschat](https://github.com/nroschat) | Elektronik, Firmware, Desktop-App, Stückliste, Hardwaretests und Feedback zu den Drucken |
 | Ahmad | [ahmadeos](https://github.com/ahmadeos) | Anforderungsliste, Funktionsstruktur, erster Griffentwurf mit Auslöser (FreeCAD) und technische Zeichnung |
 
-Ausführliche Aufgabenteilung: [Design rationale – team and task split](Docs/DESIGN_RATIONALE.md#6-team-and-task-split).
+Ausführliche Aufgabenteilung: [Design-Begründung – Team und Aufgabenteilung](Docs/DESIGN_RATIONALE_de.md#6-team-und-aufgabenteilung).
 
 ## Lizenz
 

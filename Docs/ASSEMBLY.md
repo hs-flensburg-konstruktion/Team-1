@@ -1,3 +1,5 @@
+<p align="right"><b>🇬🇧 English</b> | <a href="ASSEMBLY_de.md">🇩🇪 Deutsch</a></p>
+
 # Manufacturing and assembly guide – Digital Otoscope V9
 
 **Time:** about 1 hour (without printing and soldering) · **Difficulty:** medium (SMD soldering of 1206 LEDs) · **No glue, no screws.**

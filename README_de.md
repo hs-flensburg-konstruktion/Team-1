@@ -40,7 +40,7 @@ Bei einem klassischen Otoskop kann immer nur eine Person ins Ohr schauen, und ni
 - den Gehörgang ausleuchtet und Fotos vom Trommelfell macht,
 - diese offline auf einer microSD-Karte speichert oder per WLAN ein Livebild am Computer zeigt,
 - mit Akku läuft und mit einer Hand bedient wird,
-- auf einem normalen FDM-Drucker (FabLab) gedruckt werden kann und rund 27 € an Bauteilen kostet (zzgl. microSD-Karte),
+- auf einem normalen FDM-Drucker gedruckt werden kann und rund 27 € an Bauteilen kostet (zzgl. microSD-Karte),
 - sich für Reparatur und Recycling vollständig zerlegen lässt (Design for Disassembly).
 
 ## Funktionsweise
@@ -173,5 +173,5 @@ Das ursprüngliche Glia-Otoskop wurde von Frankie Talarico / GliaX entworfen. Da
 ## Danksagung
 
 - [GliaX](https://glia.org) für das ursprüngliche Otoskop
-- Prof. Dr.-Ing. Manuel Moritz und dem FabLab der Hochschule Flensburg
+- Prof. Dr.-Ing. Manuel Moritz und der Hochschule Flensburg
 - Seeed Studio für die Dokumentation zum XIAO ESP32-S3 Sense

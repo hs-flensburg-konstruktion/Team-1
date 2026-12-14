@@ -173,5 +173,5 @@ Das ursprüngliche Glia-Otoskop wurde von Frankie Talarico / GliaX entworfen. Da
 ## Danksagung
 
 - [GliaX](https://glia.org) für das ursprüngliche Otoskop
-- Prof. Dr.-Ing. Manuel Moritz und dem FabLab der Hochschule Flensburg
+- Prof. Dr.-Ing. Manuel Moritz und der Hochschule Flensburg
 - Seeed Studio für die Dokumentation zum XIAO ESP32-S3 Sense

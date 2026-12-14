@@ -1,0 +1,25 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Fusion / CAD temporary files
+*.f3d.bak
+*.FCStd1
+*.FCBak
+~$*
+
+# Slicer output (printer-specific, regenerate from 3MF)
+*.gcode
+*.gcode.3mf
+*.bgcode
+
+# Python / build output of the software
+__pycache__/
+*.pyc
+.venv/
+software/build/
+software/output/
+software/dist/

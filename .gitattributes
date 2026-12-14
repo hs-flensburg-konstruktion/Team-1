@@ -1,0 +1,10 @@
+# Keep CAD, meshes and images binary (no line-ending conversion, no text diff)
+*.step binary
+*.stp binary
+*.stl binary
+*.3mf binary
+*.f3d binary
+*.FCStd binary
+*.pdf binary
+*.png binary
+*.jpg binary

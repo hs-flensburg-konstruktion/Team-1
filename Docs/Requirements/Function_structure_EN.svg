@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1100" viewBox="0 0 1720 1100" font-family="Inter, DejaVu Sans, sans-serif">
+<defs>
+<marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e08a00"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker>
+<marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b5db8"/></marker>
+</defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="46" font-size="26" font-weight="700" fill="#2f5f63">Function structure – Digital otoscope (Team 1)</text>
+<text x="40" y="72" font-size="15" fill="#555">VDI 2221 · Rev. 2, 14.12.2026 · prototype V9</text>
+<rect x="640" y="95" width="440" height="110" rx="10" fill="#2f5f63"/>
+<text x="860.0" y="125" font-size="14" fill="#cfe3e3" text-anchor="middle" letter-spacing="1">OVERALL FUNCTION</text>
+<text x="860.0" y="155" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Illuminate the ear canal,</text>
+<text x="860.0" y="179" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">image the ear drum and store the image</text>
+<path d="M380,115 L636,115" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#ae)"/>
+<text x="372" y="120" font-size="14" fill="#1d2b2f" text-anchor="end">electrical energy (USB-C)</text>
+<path d="M380,150 L636,150" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<text x="372" y="155" font-size="14" fill="#1d2b2f" text-anchor="end">user commands (on/off, shutter)</text>
+<path d="M380,185 L636,185" fill="none" stroke="#2e7d4f" stroke-width="7"/>
+<path d="M380,185 L636,185" fill="none" stroke="#fff" stroke-width="2.5"/>
+<path d="M380,185 L636,185" fill="none" stroke="none" marker-end="url(#am)"/>
+<path d="M380,185 L636,185" fill="none" stroke="#2e7d4f" stroke-width="0.1" marker-end="url(#am)"/>
+<text x="372" y="190" font-size="14" fill="#1d2b2f" text-anchor="end">speculum</text>
+<path d="M1080,110 L1230,110" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<text x="1240" y="115" font-size="14" fill="#1d2b2f">photo (microSD), live image (Wi-Fi)</text>
+<path d="M1080,137 L1230,137" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<text x="1240" y="142" font-size="14" fill="#1d2b2f">status indication</text>
+<path d="M1080,164 L1230,164" fill="none" stroke="#e08a00" stroke-width="3.5" marker-end="url(#al)"/>
+<text x="1240" y="169" font-size="14" fill="#1d2b2f">light in the ear canal, heat</text>
+<path d="M1080,190 L1230,190" fill="none" stroke="#2e7d4f" stroke-width="7"/>
+<path d="M1080,190 L1230,190" fill="none" stroke="#fff" stroke-width="2.5"/>
+<path d="M1080,190 L1230,190" fill="none" stroke="none" marker-end="url(#am)"/>
+<path d="M1080,190 L1230,190" fill="none" stroke="#2e7d4f" stroke-width="0.1" marker-end="url(#am)"/>
+<text x="1240" y="195" font-size="14" fill="#1d2b2f">speculum (exchangeable)</text>
+<rect x="200" y="250" width="1310" height="780" rx="14" fill="none" stroke="#2f5f63" stroke-width="2" stroke-dasharray="12 7"/>
+<text x="216" y="276" font-size="14" font-weight="700" fill="#2f5f63">System boundary otoscope</text>
+<text x="216" y="300" font-size="11.5" font-weight="700" fill="#8a9799" letter-spacing="1.2">ENERGY</text>
+<text x="216" y="470" font-size="11.5" font-weight="700" fill="#8a9799" letter-spacing="1.2">LIGHT · MATERIAL</text>
+<text x="216" y="652" font-size="11.5" font-weight="700" fill="#8a9799" letter-spacing="1.2">AUXILIARY FUNCTIONS</text>
+<text x="216" y="780" font-size="11.5" font-weight="700" fill="#8a9799" letter-spacing="1.2">SIGNAL · INFORMATION</text>
+<line x1="212" y1="455" x2="1498" y2="455" stroke="#dfe6e6" stroke-width="1.2"/>
+<line x1="212" y1="765" x2="1498" y2="765" stroke="#dfe6e6" stroke-width="1.2"/>
+<path d="M60,350 L228,350" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#ae)"/>
+<text x="130" y="340" font-size="13" fill="#c0392b" text-anchor="middle" font-style="italic">USB-C</text>
+<path d="M429,350 L458,350" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#ae)"/>
+<path d="M659,350 L688,350" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#ae)"/>
+<path d="M889,350 L988,350" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#ae)"/>
+<text x="940" y="340" font-size="13" fill="#c0392b" text-anchor="middle" font-style="italic">VBAT</text>
+<path d="M1189,350 L1228,350" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#ae)"/>
+<path d="M820,387 L820,800 L590,800 L590,820" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#ae)"/>
+<text x="830" y="700" font-size="13" fill="#c0392b" text-anchor="start" font-style="italic">3.6 V</text>
+<path d="M60,425 L760,425 L760,391" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<text x="130" y="415" font-size="13" fill="#2b5db8" text-anchor="middle" font-style="italic">on/off</text>
+<path d="M1330,387 L1330,500" fill="none" stroke="#e08a00" stroke-width="3.5" marker-end="url(#al)"/>
+<path d="M1422,540 L1552,540" fill="none" stroke="#e08a00" stroke-width="3.5" marker-end="url(#al)"/>
+<text x="1487" y="530" font-size="13" fill="#e08a00" text-anchor="middle" font-style="italic">light</text>
+<ellipse cx="1622" cy="600" rx="66" ry="92" fill="#fbeee6" stroke="#b07a5e" stroke-width="2"/>
+<text x="1622" y="596" font-size="15" font-weight="700" fill="#7a4b33" text-anchor="middle">Ear /</text>
+<text x="1622" y="616" font-size="15" font-weight="700" fill="#7a4b33" text-anchor="middle">ear drum</text>
+<path d="M1560,650 L1186,650" fill="none" stroke="#e08a00" stroke-width="3.5" marker-end="url(#al)"/>
+<text x="1372" y="640" font-size="13" fill="#e08a00" text-anchor="middle" font-style="italic">reflected light</text>
+<path d="M1090,687 L1090,820" fill="none" stroke="#e08a00" stroke-width="3.5" marker-end="url(#al)"/>
+<path d="M60,560 L228,560" fill="none" stroke="#2e7d4f" stroke-width="7"/>
+<path d="M60,560 L228,560" fill="none" stroke="#fff" stroke-width="2.5"/>
+<path d="M60,560 L228,560" fill="none" stroke="none" marker-end="url(#am)"/>
+<path d="M60,560 L228,560" fill="none" stroke="#2e7d4f" stroke-width="0.1" marker-end="url(#am)"/>
+<text x="130" y="548" font-size="13" fill="#2e7d4f" text-anchor="middle" font-style="italic">speculum</text>
+<path d="M429,560 L458,560" fill="none" stroke="#2e7d4f" stroke-width="7"/>
+<path d="M429,560 L458,560" fill="none" stroke="#fff" stroke-width="2.5"/>
+<path d="M429,560 L458,560" fill="none" stroke="none" marker-end="url(#am)"/>
+<path d="M429,560 L458,560" fill="none" stroke="#2e7d4f" stroke-width="0.1" marker-end="url(#am)"/>
+<path d="M659,585 L1557,585" fill="none" stroke="#2e7d4f" stroke-width="7"/>
+<path d="M659,585 L1557,585" fill="none" stroke="#fff" stroke-width="2.5"/>
+<path d="M659,585 L1557,585" fill="none" stroke="none" marker-end="url(#am)"/>
+<path d="M659,585 L1557,585" fill="none" stroke="#2e7d4f" stroke-width="0.1" marker-end="url(#am)"/>
+<path d="M60,860 L228,860" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<text x="130" y="850" font-size="13" fill="#2b5db8" text-anchor="middle" font-style="italic">shutter</text>
+<path d="M429,860 L458,860" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<path d="M659,875 L988,875" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<path d="M659,840 L960,840 L960,420 L1060,420 L1060,391" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<text x="975" y="520" font-size="13" fill="#2b5db8" text-anchor="start" font-style="italic">PWM</text>
+<path d="M1189,860 L1206,860 L1206,820 L1228,820" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<path d="M1206,860 L1206,940 L1228,940" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<path d="M1429,820 L1560,820" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<text x="1566" y="825" font-size="13" fill="#2b5db8" text-anchor="start" font-style="italic">photo (JPEG)</text>
+<path d="M1429,940 L1560,940" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<text x="1566" y="945" font-size="13" fill="#2b5db8" text-anchor="start" font-style="italic">live image, photos</text>
+<path d="M560,897 L560,975 L432,975" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<path d="M231,975 L150,975 L150,1060" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<text x="160" y="1056" font-size="13" fill="#2b5db8" text-anchor="start" font-style="italic">status</text>
+<rect x="231.0" y="313.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="330" y="346" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Take in energy</text>
+<text x="330" y="368" font-size="13" fill="#5f6b70" text-anchor="middle">USB-C, charging</text>
+<rect x="461.0" y="313.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="560" y="346" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Store energy</text>
+<text x="560" y="368" font-size="13" fill="#5f6b70" text-anchor="middle">Li-ion 14500</text>
+<rect x="691.0" y="313.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="790" y="346" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Switch energy</text>
+<text x="790" y="368" font-size="13" fill="#5f6b70" text-anchor="middle">rocker switch S1</text>
+<rect x="991.0" y="313.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="1090" y="346" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Switch, dim light</text>
+<text x="1090" y="368" font-size="13" fill="#5f6b70" text-anchor="middle">MOSFET Q1, PWM</text>
+<rect x="1231.0" y="313.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="1330" y="346" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Generate light</text>
+<text x="1330" y="368" font-size="13" fill="#5f6b70" text-anchor="middle">4 × LED 1206</text>
+<rect x="1231.0" y="503.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="1330" y="536" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Direct light</text>
+<text x="1330" y="558" font-size="13" fill="#5f6b70" text-anchor="middle">light ring behind speculum</text>
+<rect x="991.0" y="613.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="1090" y="646" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Block stray light</text>
+<text x="1090" y="668" font-size="13" fill="#5f6b70" text-anchor="middle">TPU light shield</text>
+<rect x="231.0" y="523.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="330" y="556" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Hold speculum</text>
+<text x="330" y="578" font-size="13" fill="#5f6b70" text-anchor="middle">cone, snap fit</text>
+<rect x="461.0" y="523.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="560" y="556" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Open ear canal</text>
+<text x="560" y="578" font-size="13" fill="#5f6b70" text-anchor="middle">speculum 12a/12b</text>
+<rect x="231.0" y="663.0" width="198" height="74" rx="8" fill="#f4f6f6" stroke="#8a9799" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="330" y="696" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Hold device</text>
+<text x="330" y="718" font-size="13" fill="#5f6b70" text-anchor="middle">grip, one-handed</text>
+<rect x="461.0" y="663.0" width="198" height="74" rx="8" fill="#f4f6f6" stroke="#8a9799" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="560" y="696" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Lock unit</text>
+<text x="560" y="718" font-size="13" fill="#5f6b70" text-anchor="middle">bayonet, snap fits</text>
+<rect x="231.0" y="823.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="330" y="856" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Take command</text>
+<text x="330" y="878" font-size="13" fill="#5f6b70" text-anchor="middle">button S2</text>
+<rect x="461.0" y="823.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="560" y="856" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Control capture</text>
+<text x="560" y="878" font-size="13" fill="#5f6b70" text-anchor="middle">ESP32-S3</text>
+<rect x="991.0" y="823.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="1090" y="856" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Capture image</text>
+<text x="1090" y="878" font-size="13" fill="#5f6b70" text-anchor="middle">camera OV3660</text>
+<rect x="1231.0" y="783.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="1330" y="816" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Store image</text>
+<text x="1330" y="838" font-size="13" fill="#5f6b70" text-anchor="middle">microSD (offline)</text>
+<rect x="1231.0" y="903.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="1330" y="936" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Transmit image</text>
+<text x="1330" y="958" font-size="13" fill="#5f6b70" text-anchor="middle">Wi-Fi → desktop app</text>
+<rect x="231.0" y="938.0" width="198" height="74" rx="8" fill="#fff" stroke="#1d2b2f" stroke-width="2"/>
+<text x="330" y="971" font-size="15.5" font-weight="700" fill="#1d2b2f" text-anchor="middle">Show status</text>
+<text x="330" y="993" font-size="13" fill="#5f6b70" text-anchor="middle">status LED</text>
+<path d="M700,1073 L746,1073" fill="none" stroke="#c0392b" stroke-width="3" marker-end="url(#ae)"/>
+<text x="754" y="1078" font-size="13" fill="#1d2b2f">Energy</text>
+<path d="M890,1073 L936,1073" fill="none" stroke="#e08a00" stroke-width="3.5" marker-end="url(#al)"/>
+<text x="944" y="1078" font-size="13" fill="#1d2b2f">Energy (light)</text>
+<path d="M1080,1073 L1126,1073" fill="none" stroke="#2e7d4f" stroke-width="7"/>
+<path d="M1080,1073 L1126,1073" fill="none" stroke="#fff" stroke-width="2.5"/>
+<path d="M1080,1073 L1126,1073" fill="none" stroke="none" marker-end="url(#am)"/>
+<path d="M1080,1073 L1126,1073" fill="none" stroke="#2e7d4f" stroke-width="0.1" marker-end="url(#am)"/>
+<text x="1134" y="1078" font-size="13" fill="#1d2b2f">Material</text>
+<path d="M1270,1073 L1316,1073" fill="none" stroke="#2b5db8" stroke-width="2.2" stroke-dasharray="8 5" marker-end="url(#as)"/>
+<text x="1324" y="1078" font-size="13" fill="#1d2b2f">Signal</text>
+<rect x="1460" y="1062" width="40" height="22" rx="5" fill="#f4f6f6" stroke="#8a9799" stroke-dasharray="5 4"/><text x="1508" y="1078" font-size="13" fill="#1d2b2f">Auxiliary function</text>
+</svg>

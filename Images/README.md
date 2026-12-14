@@ -1,0 +1,13 @@
+# Images
+
+| Folder | Content |
+|---|---|
+| [`renders/`](renders) | Renders of the final design V9 (side view, exploded view, overview) and an illustration of the device in use |
+| [`details/`](details) | Detail views used in the assembly guide (light ring, LED pockets, cable slot, button pocket, light shield, specula) |
+| [`print_plates/`](print_plates) | Previews of the print plates |
+| [`evolution/`](evolution) | Earlier housing versions V1–V7 (design history) |
+| [`qr_code_repository.png`](qr_code_repository.png) | QR code linking to this repository (for posters and slides) |
+
+Photo of the real prototype: _to be added as `prototype_photo.jpg`_.
+
+All images: © Team 1, HS Flensburg, licensed under [CC BY-SA 4.0](../LICENSES/CC-BY-SA-4.0.txt). `renders/in_use_illustration.png` is an illustration, not a photo.

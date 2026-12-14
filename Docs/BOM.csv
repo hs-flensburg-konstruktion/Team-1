@@ -1,0 +1,23 @@
+Group,Pos,Ref,Designation,Qty,Specification,Source,Link,Unit price EUR,Total EUR,Notes
+Electronics,E1,U1,Seeed XIAO ESP32-S3 Sense (without headers),1,"ESP32-S3, 8 MB PSRAM, OV3660 3 MP camera, expansion board with microSD slot, USB-C charging, U.FL Wi-Fi antenna included",Reichelt,https://www.reichelt.de/de/de/shop/produkt/xiao_esp32s3_sense_wifi_bt_kamera_ov3660_ohne_header-358353,15.40,15.40,
+Electronics,E2,BT1,Li-ion cell XTAR 14500,1,"3.6 V, 800 mAh, protected, button top",Reichelt,https://www.reichelt.de/de/de/shop/produkt/industriezelle_li-ion_14500_3_6_v_800_mah_button_top-253362,5.70,5.70,Fits the AA holder
+Electronics,E3,—,Battery holder 1 × AA / 14500,1,Solder tags,Reichelt,https://www.reichelt.de/de/de/shop/produkt/batteriehalter_fuer_1_mignonzelle_aa_loetfahne-8434,0.31,0.31,Slides into the chassis
+Electronics,E4,D1–D4,White SMD LED 1206 (1206W2C-KHC-B),4,"3.2 × 1.6 mm, ≤ 1.1 mm high, 560 mcd, 120°",Reichelt,https://www.reichelt.de/de/de/shop/produkt/led_smd_1206_weiss_560_mcd_120_-361551,0.15,0.60,Light ring
+Electronics,E5,Q1,N-MOSFET AO3400A,1,"Logic level, SOT-23, 30 V / 5.7 A",Reichelt,https://www.reichelt.de/de/de/shop/produkt/mosfet_n-ch_30v_5_7a_0_018r_sot-23-166490,0.18,0.18,Switches and dims the LEDs (PWM)
+Electronics,E6,S1,Rocker switch Marquardt 1801.1102,1,"1-pole ON/OFF, latching, snap-in 19.4 × 12.9 mm",Reichelt,https://www.reichelt.de/de/de/shop/produkt/wippschalter_1x_aus_schwarz-36768,1.99,1.99,Main switch in BAT+
+Electronics,E7,S2,Tactile switch 6.2 × 6.2 × 4 mm,1,"THT, 2 pins, plunger Ø 3.5 × 1.8 mm, normally open","Any distributor (e.g. Reichelt, Conrad)",,0.15,0.15,Shutter button; price estimated
+Electronics,E8,D5,Status LED white 5 mm,1,THT,Any distributor,,0.10,0.10,Price estimated
+Electronics,E9,R1–R4,Resistor 220 Ω,4,"0.25 W, THT or 0805",Any distributor,,0.05,0.20,LED series resistors; price estimated
+Electronics,E10,R5,Resistor 100 Ω,1,0.25 W,Any distributor,,0.05,0.05,MOSFET gate
+Electronics,E11,R6,Resistor 100 kΩ,1,0.25 W,Any distributor,,0.05,0.05,Gate pull-down
+Electronics,E12,R9,Resistor 1 kΩ,1,0.25 W,Any distributor,,0.05,0.05,Status LED
+Electronics,E13,R10–R13,Resistor 10 kΩ,4,0.25 W,Any distributor,,0.05,0.20,"Optional: charge / USB detection (prepared in firmware, not yet tested)"
+Electronics,E14,—,microSD card,1,"FAT32, one partition ≤ 32 GB (tested: 16 GB partition on a 64 GB card)",Any retailer,,5.00,5.00,Price estimated
+Consumables,C1,—,Stranded wire AWG 26,1,"≈ 0.5 m in 3 colours: battery, switch, button, antenna area",Stock,,0.30,0.30,
+Consumables,C2,—,Stranded wire AWG 30 (thin),1,≈ 0.6 m: LED ring wires,Stock,,0.20,0.20,
+Consumables,C3,—,Cable ties ≤ 2.5 mm wide,5,,Stock,,0.02,0.10,Slots in the chassis
+Consumables,C4,—,"Heat-shrink tubing, solder",1,,Stock,,0.10,0.10,
+Printed parts,P1,01–08,PETG filament (housing),1,"≈ 80 g incl. support; petrol, anthracite, black, orange","e.g. Bambu Lab, Prusament",,1.80,1.80,≈ 22 €/kg
+Printed parts,P2,"11a, 11c","TPU 95A filament, black",1,≈ 1 g,e.g. Bambu Lab,,0.05,0.05,Light shields
+Printed parts,P3,"12a, 12b","PETG filament, matt black",1,≈ 2 g,e.g. Bambu Lab,,0.05,0.05,Specula
+Printed parts,P4,"09, 10","PETG filament (dock, optional)",1,≈ 45 g,e.g. Bambu Lab,,1.00,1.00,Optional

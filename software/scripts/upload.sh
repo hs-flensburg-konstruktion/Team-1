@@ -6,7 +6,7 @@ if [[ $# -gt 0 ]]; then
   [[ $# -eq 2 && "$1" == --port ]] || { echo 'Aufruf: ./scripts/upload.sh [--port /dev/cu.usbmodem…]' >&2; exit 1; }
   port="$2"
 fi
-"$PROJECT_ROOT/scripts/build.sh"
+bash "$PROJECT_ROOT/scripts/build.sh"
 if [[ -z "$port" ]]; then
   arduino board list --json > "$PROJECT_ROOT/build/ports.json"
   port="$(python3 "$PROJECT_ROOT/scripts/detect_port.py" < "$PROJECT_ROOT/build/ports.json")"

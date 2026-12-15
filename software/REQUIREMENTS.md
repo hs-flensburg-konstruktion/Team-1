@@ -1,33 +1,8 @@
-# Stand 2.0.0
+# Software scope for 2.1.0
 
-Implementiert:
-- Normaler Start im Offline-Modus, kein WLAN und kein Webserver.
-- WLAN nur durch beim Start gehaltenen Auslöser: mindestens fünf Sekunden,
-  danach loslassen. Jeder normale Neustart führt wieder zu Offline.
-- Entprellter Fotoauslöser; ein Foto pro Druck; kein Wiederholen beim Halten;
-  keine Aufnahme durch den Einschaltgriff; keine Warteschlange bei Beschäftigung.
-- Status-LED: bereit = dauerhaft an, Aufnahme/Speicherung = aus, Erfolg = zwei
-  kurze Blitze, anschließend wieder dauerhaft an. Fehler = keine Bereitschaft.
-- Beleuchtung nur zur Offline-Aufnahme, mit Vorlauf, Nachlauf und unabhängigem
-  Abschalt-Watchdog. Einzelbildpuffer und Kamera-Deinitialisierung zwischen Fotos.
-- Maximale JPEG-Sensorauflösung und vorhandene NVS-/SD-Dateischutzlogik.
-- WLAN-Livebild und Fotos direkt zum Rechner sowie manueller LED-Regler.
-- SD-Fotoliste mit Seiten und Downloads in Firmware, Webansicht und Desktop-App.
-- Auswahlimport, Fortschritt, Abbruch, Geräte-/Größen-/SHA-256-/JPEG-Prüfung,
-  Schutz lokaler Originale und Wiederholung ohne doppelte identische Dateien.
-- Aufbau ohne zusätzliche Kondensatoren; 10k/10k-Teiler, ADC-Mehrfachmessung
-  mit Median und zeitlicher Entstörung.
-- Ladeerkennung mit zwei geschützten ADC-Eingängen: Einzel-/Doppelblitz alle
-  fünf Sekunden, Fotobestätigung mit Vorrang, kein Vollstatus allein aus LED AUS.
-- DE/EN, angepasste Hilfe und USB-Einrichtung, getrennte App-Einstellungen.
-- Getrennter Versionsordner, Mac-App, Firmwarepaket und Windows-Quellpaket.
+- The normal startup is offline. The debounced shutter takes one full-resolution JPEG per press, uses the stored offline light level and saves the file to microSD. The light is on only around capture, and the camera is released between shots.
+- Holding the shutter at startup selects Wi-Fi. In this mode, the app provides live view, separate brightness control and capture to the computer from the device shutter, the app button or Space.
+- SD photo import checks the files and keeps the originals on the card. The app includes the USB firmware installer and English and German interface options.
+- Hardware Rev. 2.0 omits battery-voltage and charge sensing. The white LED is used for device and capture status.
 
-Offen:
-- Ladeabgriff und Ladeanzeige am Gerät prüfen; erster Test von Auslöser,
-  Status-LED, Beleuchtung, Kamera, SD und WLAN-Import am 24.11.2026 abgeschlossen.
-- Lichtstärke/Einregelzeit/Nachlauf und tatsächliche Schärfe prüfen.
-- Stromaufnahme und Gehäusetemperatur vergleichen; keine Laufzeitgarantie.
-- Windows-EXE auf Windows bauen und testen.
-
-Nicht Bestandteil: USB-Laufwerksmodus, Akkuanzeige, Autofokus-Erweiterung,
-automatisches Löschen von SD-Fotos oder automatische Speicherung eines WLAN-Starts.
+See [usage and build steps](README.md) and [verification](docs/VERIFICATION.md) for what has been tested. A native Windows build and measurements of runtime and temperature are still pending.

@@ -1,23 +1,35 @@
-# Digitales Otoskop
+# Software and firmware 2.1.0
 
-**Software und ESP-Firmware: 2.0.0 - Stand 24.11.2026**
+## Downloads
 
-- [Desktop-Anwendung und Änderungen in 2.0.0](desktop/README.md)
-- [ESP-Firmware für XIAO ESP32-S3 Sense](firmware/Otoskop/)
-- [Bedienung, Einrichtung und Entwicklung](docs/BEDIENUNG_2.0.0.md)
-- [Ergebnisse des ersten Hardware-Tests und weitere Prüfungen](docs/VERIFIKATION.md)
-- [Schaltplan für den ersten Testaufbau](hardware/Otoskop_2.0.0_Erster_Testaufbau.pdf)
-- [Vollständige Hardware-Erweiterung einschließlich vorbereiteter Ladeerkennung](hardware/README.md)
+- [macOS app](https://github.com/hs-flensburg-konstruktion/Team-1/releases/download/v2.1.0/Otoskop-2.1.0-Mac-arm64.zip) for Apple Silicon, macOS 13 or later. Firmware is bundled.
+- [Windows source package](https://github.com/hs-flensburg-konstruktion/Team-1/releases/download/v2.1.0/Otoskop-2.1.0-Windows-Source.zip) with the launch script, build files and firmware.
+- [Third-party source archives](https://github.com/hs-flensburg-konstruktion/Team-1/releases/download/v2.1.0/Otoskop-2.1.0-Third-Party-Source.zip).
 
-Normal einschalten startet den Offline-Modus. Den Auslöser bereits vor dem
-Einschalten gedrückt halten, nach dem Einschalten mindestens fünf Sekunden
-weiterhalten und loslassen startet den WLAN-Modus. Bei USB-Versorgung dafür
-den Auslöser halten, RESET kurz drücken, fünf Sekunden weiterhalten und loslassen.
+## First start
 
-Offline-Fotos im Akkubetrieb, Moduswechsel und WLAN-Fotoimport wurden am
-Testaufbau geprüft. Die externe Ladeanzeige ist in der Firmware vorbereitet,
-hardwareseitig noch nicht angeschlossen und noch nicht am Gerät geprüft.
+1. Connect the otoscope with a USB data cable. In the desktop app, open **Set up otoscope** to flash the included firmware.
+2. **Offline capture.** Insert a FAT32 microSD card (up to 32 GB) and power on normally. Press the shutter once the white LED stays on. Two flashes confirm that the JPEG was saved to the card.
+3. **Wi-Fi capture.** Hold the shutter while powering on, or hold it and tap RESET while on USB. Keep holding it for at least five seconds, then release it. Join `Otoskop-XXXXXX` with password `Otoskop-2026` and select **Connect** in the app. Choose a photo folder, then use the shutter, Space or **Capture photo** to save a JPEG to the computer.
 
-Die fertige App für Apple Silicon (M1 oder neuer) steht unter
-[Releases](https://github.com/hs-flensburg-konstruktion/Team-1/releases).
-Das Windows-Paket enthält Quellcode und Startskript, keine fertige EXE.
+Use **Import SD photos** to copy selected pictures. The originals stay on the card. **Wi-Fi lighting** controls the live view. To set the brightness for the next standalone session, adjust **Offline lighting** and select **Save to otoscope**. Keeping the two settings separate means adjusting the live view does not change how the otoscope behaves when it is back on its own.
+
+## Build the desktop app
+
+For a Windows build, install 64-bit Python 3.10–3.14 and run these commands in PowerShell from `software/`.
+
+```powershell
+py -3 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r desktop\requirements-build.txt
+.venv\Scripts\python.exe desktop\build.py
+```
+
+The executable is `output\desktop\Otoskop\Otoskop.exe`. Use the generated ZIP to share the complete app folder. To run directly from source, launch `desktop\Start-Otoskop.bat`.
+
+For macOS, install the dependencies in `desktop/requirements-build.txt` in a Python environment, then run `python3 desktop/build.py` from `software/`. To use a modified Qt build, install compatible PySide6 and Shiboken6 packages built against that Qt version before running the build again. [Third-party notices](desktop/licenses/NOTICES.txt)
+
+## Build the firmware
+
+The Arduino sketch is in `firmware/Otoskop/` and the board settings are in `config/versions.env`. On macOS, run `bash scripts/setup.sh` and `bash scripts/build.sh` from `software/`. Then run `python3 desktop/prepare_firmware.py` to update the images and manifest the app uses for USB flashing.
+
+A native Windows build is still pending. [Verification](docs/VERIFICATION.md)

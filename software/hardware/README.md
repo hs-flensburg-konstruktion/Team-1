@@ -1,78 +1,15 @@
-# Otoskop 2.0.0 - Testaufbau ohne externe Kondensatoren
+# Hardware Rev. 2.0
 
-Stand: 18. November 2026. Ein A3-Blatt zeigt die vollständige externe
-Modulverdrahtung. Keine zusätzlichen Kondensatoren erforderlich. Die auf XIAO
-und Sense vorhandenen Bauteile bleiben werkseitig bestückt; es wird kein
-Kondensator von den Modulen entfernt.
+This is the circuit used in the finished digital otoscope with firmware 2.1.0. Use the schematic and wire list together. The schematic shows how the circuit works, and the wire list is easier to follow while soldering. The Rev. 2.0 files below are the ones for V9.
 
-## Dateien
+- **Power.** S1 connects the protected 14500 cell to BAT+ and the LED ring. The ring is soldered directly and J2 is omitted. There is no external fuse (F1) or added external capacitor. The XIAO and Sense modules keep their factory components.
+- **Battery and charging.** The onboard USB charger and red LED remain in use. The project has no separate battery-level or charge-status indicator, so the sense connections and R10–R13 are omitted. Leave GPIO2 and GPIO6 open.
+- **LED drive.** Each lighting LED has its own 220 Ω resistor to limit its current. The AO3400A switches the four branches on the ground side. R5 (100 Ω) sits in series with the gate, and R6 (100 kΩ) holds it low when GPIO1 is not driving it. The white status LED uses its own 1 kΩ resistor (R9).
 
-- [Schaltplan als PDF](Otoskop_2.0.0_Testaufbau.pdf), ein Blatt A3 quer.
-- [Bearbeitbare Vektorzeichnung](Otoskop_2.0.0_Testaufbau.svg).
-- [Drahtliste](Otoskop_2.0.0_Drahtliste.csv), [Netzliste](Otoskop_2.0.0_Netzliste.csv),
-  [externe Netze](Otoskop_2.0.0_Netze.json).
-- [Anschlussdetails](ERGAENZUNGEN_2.0.md).
-- `generate_schematic.py` erzeugt alle Zeichnungen und Verdrahtungsdaten aus
-  derselben Quelle; `settings_reference.h` enthält die passende Pinbelegung.
+[Schematic (PDF)](Otoskop_Rev2.0_Schematic.pdf) · [Editable schematic (SVG)](Otoskop_Rev2.0_Schematic.svg) · [Wiring notes](WIRING.md)
 
-## Anschlüsse
+[Full bill of materials](https://github.com/hs-flensburg-konstruktion/Team-1/blob/main/Docs/BOM.md) · [Wire list](Otoskop_Rev2.0_Wire_List.csv) · [Netlist](Otoskop_Rev2.0_Netlist.csv) · [Nets (JSON)](Otoskop_Rev2.0_Nets.json)
 
-| Funktion | XIAO-Anschluss | Beschaltung |
-| --- | --- | --- |
-| Beleuchtung | D0 / GPIO1 | R5 100 Ohm zum AO3400A-Gate, R6 100 kOhm nach GND |
-| Auslöser S2 | D3 / GPIO4 | Schließer nach GND, interner Pull-up aktiv |
-| Status-LED D5 | D4 / GPIO5 | R9 1 kOhm zur Anode, Kathode nach GND |
-| Ladesignal | D5 / GPIO6 / ADC1 | Kathode der roten Onboard-LED über R10/R11, je 10 kOhm |
-| USB-Erkennung | D1 / GPIO2 / ADC1 | USB 5V über R12/R13, je 10 kOhm |
-| Akku | BAT+ / BAT- | Halterplus über S1 an BAT+, Minus an GND |
-| Kamera und microSD | Sense-Erweiterung | Original-Modulstecker verwenden |
+To regenerate the files, run `python3 hardware/generate_schematic.py` from `software/` with ReportLab installed. The PDF goes to `output/pdf/`. The SVG and connection lists go to `hardware/`.
 
-R1-R4 je 220 Ohm bleiben als Vorwiderstände der vier Beleuchtungs-LEDs erhalten.
-C1-C4 sind aus der externen Schaltung entfernt. Externe Sicherung und Ringstecker
-sind ebenfalls nicht vorgesehen. Alle gleichen Netznamen, insbesondere VBAT_SW
-und GND, miteinander verbinden. Der LED-Ring wird direkt angelötet.
-
-Die kleineren Messwiderstände belasten die ADC-Eingänge weniger hochohmig als
-100-kOhm-Teiler. Die Firmware verwirft die erste Wandlung nach Kanalwechsel,
-bildet aus fünf weiteren Messungen den Median und bestätigt Pegeländerungen
-erst nach 20 ms. Unklare Pegel werden nach 100 ms als unbekannt behandelt.
-Das reduziert kurze Messstörungen, ist aber kein Ersatz für eine stabile
-Stromversorgung. Akku-, Masse-, LED- und Messleitungen kurz und direkt führen.
-Die bestehenden Versorgungskondensatoren der Originalmodule bleiben notwendig.
-
-Für den 10-kOhm-Aufbau die dazugehörige Firmware 2.0.0 neu installieren.
-Die bisherige Firmware für 100-kOhm-Teiler besitzt andere Ladesignal-Schwellen.
-Die Software im alten GitHub-Upload-Repository bleibt weiterhin 1.6.0/1.5.0;
-für diesen Plan den separaten Versionsordner `Otoskop-2.0.0` verwenden.
-
-## Laden und Anzeige
-
-Lädt: ein kurzer Blitz alle fünf Sekunden. Nach positiv erkanntem Ladeabschluss:
-zwei kurze Blitze alle fünf Sekunden. Fotoaufnahme und Speicherbestätigung
-haben Vorrang. USB ohne klares Ladesignal, eine bereits volle Zelle beim Start
-oder fehlende Ladehistorie erzeugen keine erfundene Vollmeldung. Eingesetzter
-Akku und S1 EIN sind zum Laden erforderlich; diese Signale erkennen die
-Akkuanwesenheit und Schalterstellung nicht unabhängig.
-
-S1 trennt nur den Akku, nicht USB. Unter USB zum WLAN-Start Auslöser halten,
-RESET kurz drücken, fünf Sekunden halten und loslassen. Zum Laden das Gerät
-ruhen lassen und das Gehörganglicht ausschalten.
-
-Der Plan ist ein Testentwurf. Elektrischer Aufbau, Ladeanzeige, Spannungseinbrüche
-bei Kamera/SD/WLAN und Temperatur müssen am realen Gerät geprüft werden. Eine
-uneingeschränkte Funktionsgarantie ohne diese Prüfung ist nicht möglich.
-
-## Erneut erzeugen
-
-```bash
-python3 hardware/generate_schematic.py
-```
-
-Benötigt Python mit reportlab. Die PDF landet in `output/pdf/`, SVG und CSV/JSON
-neben dem Generator. Mit `--settings PFAD` und `--output ORDNER` lassen sich
-Referenz und PDF-Ausgabe wählen. Die SVG ist eine Zeichnung, kein KiCad-Projekt.
-
-Grundlagen: [Seeed XIAO, Schaltplan V1.51](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003753_XIAO%20ESP32S3%20Sense_V1.51_SCH_260611.pdf),
-[AOS AO3400A](https://www.aosmd.com/res/data_sheets/AO3400A.pdf),
-[SG Micro SGM40567](https://www.sg-micro.com/rect/assets/e95e555a-a8a2-4761-b86a-6554dff2d8ed/SGM40567.pdf),
-[Espressif ADC, Mehrfachmessung](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/api-reference/peripherals/adc_calibration.html#minimize-noise).
+© 2026 Digitales Otoskop contributors. The circuit, its documentation and the generator are under [CERN-OHL-P-2.0](LICENSE). The firmware copy in `settings_reference.h` is under [MIT](../LICENSE). Manufacturer documents retain their own terms.

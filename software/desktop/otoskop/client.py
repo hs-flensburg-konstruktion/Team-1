@@ -2,6 +2,7 @@
 
 import json
 import time
+from uuid import uuid4
 
 from PySide6.QtCore import QObject, QTimer, QUrl, Signal
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkProxy, QNetworkReply, QNetworkRequest
@@ -17,7 +18,10 @@ class OtoscopeClient(QObject):
     problem = Signal(str)
     photo_received = Signal(bytes, str)
     photo_failed = Signal(str)
+    shutter_pressed = Signal()
     led_confirmed = Signal(int)
+    offline_light_saved = Signal(int)
+    offline_light_failed = Signal(str)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -26,6 +30,9 @@ class OtoscopeClient(QObject):
         self.poll = QTimer(self)
         self.poll.setInterval(3000)
         self.poll.timeout.connect(self._poll_status)
+        self.shutter_poll = QTimer(self)
+        self.shutter_poll.setInterval(150)
+        self.shutter_poll.timeout.connect(self._poll_shutter)
         self.retry = QTimer(self)
         self.retry.setSingleShot(True)
         self.retry.setInterval(2000)
@@ -41,7 +48,11 @@ class OtoscopeClient(QObject):
         self._stream_reply = None
         self._status_busy = False
         self._photo_busy = False
+        self._shutter_busy = False
+        self._shutter_session = None
         self._led_busy = False
+        self.offline_light_busy = False
+        self._offline_light_revision = 0
         self._wanted = False
         self.connected = False
         self.preview_enabled = True
@@ -71,11 +82,14 @@ class OtoscopeClient(QObject):
         self._wanted = False
         for timer in (self.poll, self.retry, self.watchdog, self.heartbeat):
             timer.stop()
+        self._stop_shutter_poll()
         self._stop_stream()
         for reply in list(self._replies):
             reply.abort()
         self._replies.clear()
         self._status_busy = self._photo_busy = self._led_busy = False
+        self._shutter_busy = False
+        self.offline_light_busy = False
         self.connected = False
         self.status = {}
         self.last_frame = b""
@@ -141,11 +155,12 @@ class OtoscopeClient(QObject):
         reply.finished.connect(finished)
 
     def _poll_status(self):
-        if self._wanted and not self._status_busy and not self._photo_busy:
+        if self._wanted and not self._status_busy and not self._photo_busy and not self.offline_light_busy:
             self._status_busy = True
-            self._fetch("/status", self._on_status, self._status_failed)
+            revision = self._offline_light_revision
+            self._fetch("/status", lambda data: self._on_status(data, revision), self._status_failed)
 
-    def _on_status(self, data):
+    def _on_status(self, data, revision):
         self._status_busy = False
         try:
             status = json.loads(data)
@@ -154,10 +169,13 @@ class OtoscopeClient(QObject):
         except (ValueError, TypeError):
             self._status_failed("Die Adresse liefert keinen gültigen Otoskop-Status.")
             return
+        if revision != self._offline_light_revision:
+            status["offline_led_brightness"] = self.status.get("offline_led_brightness")
         self.status = status
         self.connected = True
         self.connection_changed.emit(True, "Verbunden · lokales WLAN")
         self.status_received.emit(status)
+        self._start_shutter_poll()
         if status["camera_ok"] and status.get("stream_ok", True):
             if self.preview_enabled and self._stream_reply is None and not self.retry.isActive():
                 self._start_stream()
@@ -167,14 +185,57 @@ class OtoscopeClient(QObject):
 
     def _status_failed(self, message):
         self._status_busy = False
-        if self._photo_busy:
-            return  # A pending control request can wait behind the camera switch.
+        if self._photo_busy or self.offline_light_busy:
+            return  # A pending status request can wait behind a write or camera switch.
         self.connected = False
         self.last_frame = b""
+        self._stop_shutter_poll()
         self._stop_stream()
         self.retry.stop()
         self._led_desired = 0
         self.connection_changed.emit(False, message + " Erneuter Versuch läuft automatisch.")
+
+    def _start_shutter_poll(self):
+        if (self.connected and not self._photo_busy and self.status.get("camera_ok")
+                and self.status.get("snapshot_supported") is True
+                and self.status.get("shutter_supported") is True):
+            if not self.shutter_poll.isActive():
+                self.shutter_poll.start()
+                self._poll_shutter()
+        else:
+            self._stop_shutter_poll()
+
+    def _stop_shutter_poll(self):
+        self.shutter_poll.stop()
+        self._shutter_session = None
+
+    def _poll_shutter(self):
+        if self._shutter_busy:
+            return
+        session = self._shutter_session or uuid4().hex
+        self._shutter_session = session
+        self._shutter_busy = True
+
+        def failure(_message):
+            self._shutter_busy = False
+            if self._shutter_session == session:
+                self._shutter_session = None  # Discard pending edges after a failed poll.
+
+        def success(data):
+            self._shutter_busy = False
+            if self._shutter_session != session:
+                return  # The connection or capture state changed in flight.
+            try:
+                pressed = json.loads(data)["pressed"]
+                if type(pressed) is not bool:
+                    raise ValueError()
+            except (TypeError, KeyError, ValueError):
+                failure("")
+                return
+            if pressed:
+                self.shutter_pressed.emit()
+
+        self._fetch(f"/shutter?session={session}", success, failure, post=True, limit=128, timeout=600)
 
     def set_preview(self, enabled):
         self.preview_enabled = enabled
@@ -253,6 +314,7 @@ class OtoscopeClient(QObject):
                 self.photo_failed.emit("Für ein neues Foto das Livebild starten oder die Firmware aktualisieren.")
             return
         self._photo_busy = True
+        self._stop_shutter_poll()
         self.retry.stop()
         self._stop_stream()
 
@@ -264,10 +326,12 @@ class OtoscopeClient(QObject):
         def success(data):
             resume()
             self.photo_received.emit(data, "Neue Kameraaufnahme")
+            self._start_shutter_poll()
 
         def failure(message):
             resume()
             self.photo_failed.emit(message)
+            self._start_shutter_poll()
 
         self._fetch("/snapshot", success, failure, post=True, limit=MAX_JPEG, timeout=40000)
 
@@ -317,3 +381,31 @@ class OtoscopeClient(QObject):
     def request_brightness(self, value):
         self._send_zero = True
         self.set_brightness(value)
+
+    def save_offline_brightness(self, brightness):
+        saved = self.status.get("offline_led_brightness")
+        if (not self.connected or self._photo_busy or self.offline_light_busy
+                or type(saved) is not int or not 0 <= saved <= 100
+                or type(brightness) is not int or not 0 <= brightness <= 100
+                or brightness == saved):
+            return
+        self.offline_light_busy = True
+        self._offline_light_revision += 1
+
+        def failure(message):
+            self.offline_light_busy = False
+            self.offline_light_failed.emit(message)
+
+        def success(data):
+            try:
+                confirmed = json.loads(data)["offline_led_brightness"]
+                if type(confirmed) is not int or confirmed != brightness:
+                    raise ValueError()
+            except (TypeError, KeyError, ValueError):
+                failure("Ungültige Bestätigung der Offline-Helligkeit.")
+                return
+            self.status["offline_led_brightness"] = confirmed
+            self.offline_light_busy = False
+            self.offline_light_saved.emit(confirmed)
+
+        self._fetch(f"/offline-led?brightness={brightness}", success, failure, post=True, limit=1024)

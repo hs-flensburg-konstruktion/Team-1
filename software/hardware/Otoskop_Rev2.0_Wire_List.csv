@@ -1,0 +1,16 @@
+﻿Wire;From;To;Net
+01;Battery holder +;S1 terminal A;BAT_RAW
+02;S1 terminal B;XIAO BAT+;VBAT_SW
+03;VBAT_SW;Input of each resistor R1-R4;VBAT_SW
+04;Battery holder -;XIAO BAT- / GND;GND
+05;XIAO D0 / GPIO1;R5 (100 Ω);LED_PWM
+06;R5 output;Q1 gate / pin 1 and R6.1;GATE
+07;R6.2 (100 kΩ);GND;GND
+08;Output of each resistor R1-R4;Anode (A) of corresponding LED D1-D4;LED_A1..4
+09;Cathode (K) of each LED D1-D4;Q1 drain / pin 3;LED_K
+10;Q1 Source / Pin 2;GND;GND
+11;XIAO D3 / GPIO4;S2 terminal 1;SHUTTER
+12;S2 terminal 2;GND;GND
+13;XIAO D4 / GPIO5;R9 (1 kΩ);STATUS_GPIO
+14;R9 output;D5 anode (A);STATUS_ANODE
+15;D5 cathode (K);GND;GND

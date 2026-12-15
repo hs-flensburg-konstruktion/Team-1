@@ -15,6 +15,6 @@ if errorlevel 1 goto :error
 exit /b 0
 :error
 echo.
-echo Start fehlgeschlagen. Benoetigt wird Python 3.10 oder neuer in 64 Bit.
+echo Could not start Otoskop. Install 64-bit Python 3.10 to 3.14 and try again.
 pause
 exit /b 1

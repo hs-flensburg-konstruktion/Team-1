@@ -25,7 +25,7 @@ then
   arduino core install "esp32:esp32@$ESP32_CORE_VERSION"
 fi
 require_toolchain
-"$PROJECT_ROOT/scripts/setup-ctags.sh"
+bash "$PROJECT_ROOT/scripts/setup-ctags.sh"
 arduino board details --fqbn "$FQBN" > "$PROJECT_ROOT/.tools/board-details.txt"
 "$CLI" version
 echo "Espressif $ESP32_CORE_VERSION bereit: $FQBN"

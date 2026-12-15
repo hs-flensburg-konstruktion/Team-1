@@ -20,7 +20,9 @@
 #include "jpeg_dimensions.h"
 #include "photo_buffer.h"
 #include "offline_control.h"
-#include "charge_status.h"
+#include "offline_lighting.h"
+#include "status_led.h"
+#include "wifi_shutter.h"
 #include <mbedtls/sha256.h>
 
 #if !defined(ARDUINO_XIAO_ESP32S3) || !defined(BOARD_HAS_PSRAM)
@@ -34,14 +36,16 @@ static bool wifiMode = false;
 static bool cameraActive = false;
 static bool offlineFault = false;
 static ShutterButton shutter;
-static std::atomic<ChargeState> chargeState{ChargeState::NoUsb};
+static WifiShutter wifiShutter;
+static portMUX_TYPE wifiShutterLock = portMUX_INITIALIZER_UNLOCKED;
 static std::atomic<bool> statusReady{false}, photoBusy{false}, photoSuccess{false};
 static std::atomic<uint32_t> photoSuccessAt{0};
-static Preferences counterStore;
+static Preferences deviceStore;
+static OfflineLighting offlineLighting;
 static SemaphoreHandle_t cameraMutex;
 static httpd_handle_t webServer = nullptr, streamServer = nullptr;
 static std::atomic<bool> cameraReady{false};
-static bool sdReady = false, counterReady = false;
+static bool sdReady = false, deviceStoreReady = false;
 static String cameraMessage = "Kamera noch nicht initialisiert.";
 static String sdMessage = "SD noch nicht initialisiert.";
 static String serverMessage = "Streamserver noch nicht gestartet.";
@@ -243,9 +247,8 @@ static void initSD() {
   if (!SD.exists("/photos") && !SD.mkdir("/photos")) { sdMessage = "Ordner /photos nicht anlegbar. Karte voll oder Dateisystem beschädigt."; return; }
   File dir = SD.open("/photos");
   if (!dir || !dir.isDirectory()) { sdMessage = "/photos ist kein lesbarer Ordner."; return; }
-  counterReady = counterStore.begin("otoskop", false);
-  if (!counterReady) { sdMessage = "Persistenter Fotozähler (NVS) nicht verfügbar. Neustart erforderlich."; return; }
-  uint32_t highest = counterStore.getUInt("last", 0);
+  if (!deviceStoreReady) { sdMessage = "Persistenter Fotozähler (NVS) nicht verfügbar. Neustart erforderlich."; return; }
+  uint32_t highest = deviceStore.getUInt("last", 0);
   File entry = dir.openNextFile();
   while (entry) {
     uint32_t number;
@@ -265,17 +268,19 @@ static esp_err_t indexHandler(httpd_req_t *req) {
   return httpd_resp_send(req, INDEX_HTML, HTTPD_RESP_USE_STRLEN);
 }
 
-// In Wi-Fi mode SD/NVS are owned by the port-80 task; offline by loop only.
+// After setup, SD and NVS belong to the port-80 task in Wi-Fi mode;
+// in offline mode they are used only by loop().
 static esp_err_t statusHandler(httpd_req_t *req) {
-  String json = String("{\"charge_state\":") + jsonQuote(chargeStateName(chargeState.load())) + ",\"mode\":\"wifi\",\"sd_download_supported\":true,\"api_version\":2,\"snapshot_supported\":true,\"high_res_photo_supported\":true,\"camera_ok\":" + String(cameraReady ? "true" : "false") +
+  String json = String("{\"mode\":\"wifi\",\"sd_download_supported\":true,\"api_version\":2,\"snapshot_supported\":true,\"high_res_photo_supported\":true,\"camera_ok\":") + String(cameraReady ? "true" : "false") +
                 ",\"stream_width\":640,\"stream_height\":480,\"photo_width\":" + String(photoWidth) +
                 ",\"photo_height\":" + String(photoHeight) +
-                ",\"device_id\":" + jsonQuote(deviceId) + ",\"device_name\":" + jsonQuote(deviceName) +
+                ",\"shutter_supported\":true,\"device_id\":" + jsonQuote(deviceId) + ",\"device_name\":" + jsonQuote(deviceName) +
                 ",\"firmware_version\":" + jsonQuote(FIRMWARE_VERSION) +
                 ",\"sd_ok\":" + String(sdReady ? "true" : "false") +
                 ",\"stream_ok\":" + String(streamServer ? "true" : "false") +
                 ",\"led_supported\":" + String(lightReady ? "true" : "false") +
                 ",\"led_brightness\":" + String(lightBrightness.load()) +
+                ",\"offline_led_brightness\":" + (lightReady && deviceStoreReady ? String(offlineLighting.percent()) : String("null")) +
                 ",\"led\":" + jsonQuote(lightMessage) +
                 ",\"camera\":" + jsonQuote(cameraMessage) + ",\"sd\":" + jsonQuote(sdMessage) +
                 ",\"stream\":" + jsonQuote(serverMessage) + ",\"last_saved\":" + jsonQuote(lastSaved) +
@@ -283,22 +288,40 @@ static esp_err_t statusHandler(httpd_req_t *req) {
   return sendJson(req, "200 OK", json);
 }
 
-static esp_err_t lightHandler(httpd_req_t *req) {
-  if (!lightReady) return sendError(req, "503 Service Unavailable", lightMessage);
+static esp_err_t shutterHandler(httpd_req_t *req) {
+  char query[48], session[33];
+  if (httpd_req_get_url_query_str(req, query, sizeof(query)) != ESP_OK ||
+      httpd_query_key_value(query, "session", session, sizeof(session)) != ESP_OK ||
+      strspn(session, "0123456789abcdef") != sizeof(session) - 1)
+    return sendError(req, "400 Bad Request", "Ungültige Auslöser-Sitzung.");
+  bool pressed = false;
+  if (cameraReady) {
+    portENTER_CRITICAL(&wifiShutterLock);
+    pressed = wifiShutter.poll(millis(), session);
+    portEXIT_CRITICAL(&wifiShutterLock);
+  }
+  return sendJson(req, "200 OK", pressed ? "{\"pressed\":true}" : "{\"pressed\":false}");
+}
+
+static int requestedBrightness(httpd_req_t *req) {
   char query[40], value[5];
   if (httpd_req_get_url_query_str(req, query, sizeof(query)) != ESP_OK ||
       httpd_query_key_value(query, "brightness", value, sizeof(value)) != ESP_OK)
-    return sendError(req, "400 Bad Request", "brightness muss eine ganze Zahl von 0 bis 100 sein.");
-  unsigned brightness = 0;
+    return -1;
   const size_t length = strlen(value);
-  if (length == 0 || length > 3)
-    return sendError(req, "400 Bad Request", "Ungültige LED-Helligkeit.");
+  if (length == 0 || length > 3) return -1;
+  int brightness = 0;
   for (size_t i = 0; i < length; ++i) {
-    if (value[i] < '0' || value[i] > '9')
-      return sendError(req, "400 Bad Request", "Ungültige LED-Helligkeit.");
-    brightness = brightness * 10 + unsigned(value[i] - '0');
+    if (value[i] < '0' || value[i] > '9') return -1;
+    brightness = brightness * 10 + (value[i] - '0');
   }
-  if (brightness > 100) return sendError(req, "400 Bad Request", "LED-Helligkeit muss zwischen 0 und 100 liegen.");
+  return brightness <= 100 ? brightness : -1;
+}
+
+static esp_err_t lightHandler(httpd_req_t *req) {
+  if (!lightReady) return sendError(req, "503 Service Unavailable", lightMessage);
+  const int brightness = requestedBrightness(req);
+  if (brightness < 0) return sendError(req, "400 Bad Request", "brightness muss eine ganze Zahl von 0 bis 100 sein.");
   if (xSemaphoreTake(lightMutex, pdMS_TO_TICKS(100)) != pdTRUE)
     return sendError(req, "503 Service Unavailable", "LED-Steuerung beschäftigt.");
   const bool ok = writeLightLocked(static_cast<uint8_t>(brightness));
@@ -307,9 +330,27 @@ static esp_err_t lightHandler(httpd_req_t *req) {
   return sendJson(req, "200 OK", "{\"led_brightness\":" + String(brightness) + "}");
 }
 
+static esp_err_t offlineLightHandler(httpd_req_t *req) {
+  if (!lightReady) return sendError(req, "503 Service Unavailable", lightMessage);
+  if (!deviceStoreReady)
+    return sendError(req, "503 Service Unavailable", "Gerätespeicher nicht verfügbar. Neustart erforderlich.");
+  const int brightness = requestedBrightness(req);
+  if (brightness < 0) return sendError(req, "400 Bad Request", "brightness muss eine ganze Zahl von 0 bis 100 sein.");
+  if (!offlineLighting.save(deviceStore, brightness))
+    return sendError(req, "500 Internal Server Error", "Offline-Helligkeit konnte nicht gespeichert werden.");
+  return sendJson(req, "200 OK", "{\"offline_led_brightness\":" + String(offlineLighting.percent()) + "}");
+}
+
 // Both PC and SD photos use the native sensor maximum. Restore preview mode
 // on every path, then release the camera before network or SD I/O.
 static bool takePhoto(Photo &photo, String &error) {
+  if (wifiMode) {
+    // Both WLAN capture routes block control requests until the photo is ready.
+    // Revoke the polling lease so the loop discards presses during that time.
+    portENTER_CRITICAL(&wifiShutterLock);
+    wifiShutter.clear();
+    portEXIT_CRITICAL(&wifiShutterLock);
+  }
   if (!cameraReady) { error = cameraMessage; return false; }
   if (!cameraActive) initCamera();
   if (!cameraActive) { cameraReady = false; error = cameraMessage; return false; }
@@ -367,7 +408,7 @@ static esp_err_t snapshotHandler(httpd_req_t *req) {
 static int reservePhoto(char *sdPath, size_t sdPathSize, String &error) {
   while (nextPhoto <= UINT32_MAX) {
     const uint32_t number = static_cast<uint32_t>(nextPhoto++);
-    if (counterStore.putUInt("last", number) != sizeof(uint32_t)) {
+    if (deviceStore.putUInt("last", number) != sizeof(uint32_t)) {
       error = "Fotozähler konnte nicht dauerhaft gespeichert werden."; return -1;
     }
     snprintf(sdPath, sdPathSize, "/photos/IMG_%010lu.jpg", static_cast<unsigned long>(number));
@@ -385,7 +426,7 @@ static int reservePhoto(char *sdPath, size_t sdPathSize, String &error) {
 
 // Shared storage path; success is returned only after fsync AND close.
 static bool saveSDPhoto(const Photo &photo, String &path, String &error) {
-  if (!sdReady || !counterReady) { error = sdMessage; return false; }
+  if (!sdReady || !deviceStoreReady) { error = sdMessage; return false; }
   char name[40] = {};
   const int fd = reservePhoto(name, sizeof(name), error);
   bool saved = fd >= 0;
@@ -577,37 +618,24 @@ static void startServers() {
       !registerRoute(webServer, "/", HTTP_GET, indexHandler) ||
       !registerRoute(webServer, "/status", HTTP_GET, statusHandler) ||
       !registerRoute(webServer, "/snapshot", HTTP_POST, snapshotHandler) ||
+      !registerRoute(webServer, "/shutter", HTTP_POST, shutterHandler) ||
       !registerRoute(webServer, "/led", HTTP_POST, lightHandler) ||
+      !registerRoute(webServer, "/offline-led", HTTP_POST, offlineLightHandler) ||
       !registerRoute(webServer, "/capture", HTTP_POST, captureHandler) ||
       !registerRoute(webServer, "/photos", HTTP_GET, photosHandler) ||
       !registerRoute(webServer, "/photo", HTTP_GET, photoHandler))
     Serial.println("FEHLER: Webserver nicht vollständig gestartet. Board neu starten.");
 }
 
-// First conversion settles the ADC channel after switching. Median of five
-// calibrated conversions rejects up to two isolated ADC outliers per burst.
-static unsigned readSenseMillivolts(int pin) {
-  analogReadMilliVolts(pin);
-  unsigned values[5];
-  for (unsigned i = 0; i < 5; ++i) values[i] = analogReadMilliVolts(pin);
-  return medianMillivolts5(values);
-}
-
-// Sample independently of blocking camera/SD calls. This task is the sole
+// Run independently of blocking camera/SD calls. This task is the sole
 // status-LED writer after startup and also enforces the illumination timeout.
 static void statusWatchdog(void *) {
-  ChargeMonitor monitor;
-  ChargeState previous = ChargeState::NoUsb;
-  uint32_t patternAt = millis();
   for (;;) {
-    const unsigned usbMv = readSenseMillivolts(USB_SENSE_GPIO);
-    const unsigned chargeMv = readSenseMillivolts(CHARGE_SENSE_GPIO);
     const uint32_t now = millis();
-    const ChargeState state = monitor.update(now, usbMv, chargeMv);
-    chargeState.store(state);
-    if (state != previous) { previous = state; patternAt = now; }
-    const bool on = statusLed(state, now - patternAt, statusReady.load(),
-                              photoBusy.load(), photoSuccess.load(), now - photoSuccessAt.load());
+    const bool ready = statusReady.load();
+    const bool on = wifiMode ? wifiStatusLed(ready, now)
+                             : statusLed(ready, photoBusy.load(), photoSuccess.load(),
+                                         now - photoSuccessAt.load());
     digitalWrite(STATUS_GPIO, on ? HIGH : LOW);
     expireLight();
     vTaskDelay(pdMS_TO_TICKS(10));
@@ -631,14 +659,15 @@ static void offlineCapture() {
   Photo photo; String error, path;
   // Restart the single-buffer camera only when needed. The normal ready state
   // has no camera DMA/XCLK driver running. Sensor rails remain board-powered.
+  const uint8_t brightness = offlineLighting.percent();
   initCamera();
-  bool ok = cameraActive && setLight(OFFLINE_LIGHT_PERCENT);
+  bool ok = cameraActive && setLight(brightness);
   if (ok) {
     delay(LIGHT_SETTLE_MS);
     ok = takePhoto(photo, error);
     if (ok) {
       delay(LIGHT_AFTER_MS);
-      if (lightBrightness.load() != OFFLINE_LIGHT_PERCENT) {
+      if (lightBrightness.load() != brightness) {
         error = "Beleuchtung während der Aufnahme abgeschaltet. Neustart erforderlich.";
         ok = false;
       }
@@ -673,12 +702,10 @@ void setup() {
   } while (choice == BootMode::Pending);
   wifiMode = choice == BootMode::Wifi;
   Serial.begin(115200); // No wait for USB; a host is never needed to take photos.
+  Serial.printf("Firmware: %s\n", FIRMWARE_VERSION);
   initIdentity();
-  pinMode(USB_SENSE_GPIO, INPUT);
-  pinMode(CHARGE_SENSE_GPIO, INPUT);
-  analogReadResolution(12);
-  analogSetPinAttenuation(USB_SENSE_GPIO, ADC_11db);
-  analogSetPinAttenuation(CHARGE_SENSE_GPIO, ADC_11db);
+  deviceStoreReady = deviceStore.begin("otoskop", false);
+  if (deviceStoreReady) offlineLighting.load(deviceStore);
   cameraMutex = xSemaphoreCreateMutex();
   initLight(); Serial.println(lightMessage);
   const bool statusTaskReady = xTaskCreate(statusWatchdog, "status-guard", 4096, nullptr, 2, nullptr) == pdPASS;
@@ -703,13 +730,19 @@ void setup() {
     Serial.println("FEHLER: WLAN konnte nicht starten. Neu starten.");
     return;
   }
+  wifiShutter.reset(millis(), digitalRead(SHUTTER_GPIO) == LOW);
   startServers();
   statusReady.store(cameraReady && webServer && streamServer);
   Serial.printf("WLAN: %s | Passwort: %s | http://192.168.4.1\n", deviceName.c_str(), AP_PASSWORD);
 }
 
 void loop() {
-  if (!wifiMode && shutter.update(millis(), digitalRead(SHUTTER_GPIO) == LOW, !offlineFault)) {
+  const bool pressed = digitalRead(SHUTTER_GPIO) == LOW;
+  if (wifiMode) {
+    portENTER_CRITICAL(&wifiShutterLock);
+    wifiShutter.sample(millis(), pressed);
+    portEXIT_CRITICAL(&wifiShutterLock);
+  } else if (shutter.update(millis(), pressed, !offlineFault)) {
     offlineCapture();
     // Ignore all presses made while capture/storage/feedback was busy.
     shutter.reset(millis(), digitalRead(SHUTTER_GPIO) == LOW);

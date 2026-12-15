@@ -50,6 +50,7 @@ class MainWindow(QMainWindow):
         self.demo_frame = QImage()
         self.demo_phase = 0
         self.demo_brightness = 50
+        self.saved_offline_brightness = None
         self.photo_count = 0
         self.status = {}
         self.message_data = ("key", "ready_message", {}, False)
@@ -109,7 +110,7 @@ class MainWindow(QMainWindow):
         self.sidebar_button.setFixedWidth(34)
         self._tooltip(self.sidebar_button, "sidebar")
         self.toolbar.addWidget(self.sidebar_button)
-        self.toolbar.addWidget(label("Otoskop", "brand", wrap=False))
+        self.toolbar.addWidget(label(f"Otoskop {__version__}", "brand", wrap=False))
         spacer = QWidget()
         spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         self.toolbar.addWidget(spacer)
@@ -214,14 +215,14 @@ class MainWindow(QMainWindow):
         controls.addSpacing(5)
         controls.addWidget(self._label("settings", "eyebrow", wrap=False))
         lighting_card, lighting_layout = card()
-        light_heading = self._card_heading(lighting_layout, "lighting", "sun")
+        self._card_heading(lighting_layout, "lighting", "sun")
         self.brightness_label = label("—", "percentage", wrap=False)
-        light_heading.addWidget(self.brightness_label)
         self.brightness = BrightnessSlider(Qt.Orientation.Horizontal)
         self.brightness.setRange(0, 100)
         self.brightness.setMinimumHeight(24)
         brightness_row = QHBoxLayout()
         brightness_row.addWidget(self.brightness, 1)
+        brightness_row.addWidget(self.brightness_label)
         self.light_off = QPushButton()
         self.light_off.setObjectName("ghost")
         self.light_off.setIcon(icon("power", size=16))
@@ -232,6 +233,23 @@ class MainWindow(QMainWindow):
         self.led_note = label()
         lighting_layout.addWidget(self.led_note)
         controls.addWidget(lighting_card)
+
+        offline_card, offline_layout = card()
+        self._card_heading(offline_layout, "offline_lighting", "sun")
+        self.offline_brightness_label = label("—", "percentage", wrap=False)
+        self.offline_brightness = BrightnessSlider(Qt.Orientation.Horizontal)
+        self.offline_brightness.setRange(0, 100)
+        self.offline_brightness.setMinimumHeight(24)
+        offline_row = QHBoxLayout()
+        offline_row.addWidget(self.offline_brightness, 1)
+        offline_row.addWidget(self.offline_brightness_label)
+        offline_layout.addLayout(offline_row)
+        self.offline_light_note = label()
+        offline_layout.addWidget(self.offline_light_note)
+        self.save_offline_light = QPushButton()
+        offline_layout.addWidget(self.save_offline_light)
+        controls.addWidget(offline_card)
+
         folder_card, folder_layout = card()
         self._card_heading(folder_layout, "storage", "folder")
         self.folder_label = ElidedPath()
@@ -257,7 +275,6 @@ class MainWindow(QMainWindow):
         scroll.setWidget(sidebar_content)
         sidebar_layout.addWidget(scroll, 1)
         sidebar_layout.addWidget(self._label("privacy"))
-        sidebar_layout.addWidget(label(f"Otoskop  {__version__}", wrap=False))
         outer.addWidget(self.sidebar)
 
         workspace = QWidget()
@@ -296,7 +313,6 @@ class MainWindow(QMainWindow):
         capture_layout.setContentsMargins(0, 0, 0, 0)
         capture_layout.setSpacing(1)
         self.capture_button = ShutterButton()
-        self._tooltip(self.capture_button, "capture_tip")
         capture_layout.addWidget(self.capture_button, 0, Qt.AlignmentFlag.AlignHCenter)
         self.capture_label = label(name="captureLabel", wrap=False)
         self.capture_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -395,6 +411,8 @@ class MainWindow(QMainWindow):
         self.brightness.valueChanged.connect(self._brightness_changed)
         self.brightness.sliderReleased.connect(self._send_brightness)
         self.light_off.clicked.connect(self._light_off)
+        self.offline_brightness.valueChanged.connect(self._render_controls)
+        self.save_offline_light.clicked.connect(self._save_offline_brightness)
         self.client.connection_changed.connect(self._connection_changed)
         self.client.status_received.connect(self._status_received)
         self.client.frame_received.connect(self._frame_received)
@@ -402,7 +420,10 @@ class MainWindow(QMainWindow):
         self.client.problem.connect(lambda message: self._message(message, True))
         self.client.photo_received.connect(self._save_photo)
         self.client.photo_failed.connect(self._photo_failed)
+        self.client.shutter_pressed.connect(lambda: self._capture(device_shutter=True))
         self.client.led_confirmed.connect(self._led_confirmed)
+        self.client.offline_light_saved.connect(self._offline_light_saved)
+        self.client.offline_light_failed.connect(self._offline_light_failed)
 
     def set_language(self, language):
         if language not in ("de", "en"):
@@ -442,6 +463,7 @@ class MainWindow(QMainWindow):
             button.setAccessibleName(name)
         self.address.setAccessibleName(self.tr("address"))
         self.brightness.setAccessibleName(self.tr("brightness_a11y"))
+        self.offline_brightness.setAccessibleName(self.tr("offline_brightness_a11y"))
         self.gallery.setAccessibleName(self.tr("recent"))
         self.open_folder.setAccessibleName(self.tr("open_folder"))
         self.help_button.setAccessibleName(self.tr("help"))
@@ -481,6 +503,8 @@ class MainWindow(QMainWindow):
         self.capture_label.setText(self.capture_button.text())
         self.capture_button.setAccessibleName(self.capture_button.text())
         self.capture_button.setEnabled(not self.photo_busy and (self.demo or (self.client.connected and self.camera_ready)))
+        device_shutter = self.client.connected and self.status.get("shutter_supported") is True
+        self.capture_button.setToolTip(self.tr("capture_tip_device" if device_shutter else "capture_tip"))
         led_available = self.demo or (self.client.connected and self.status.get("led_supported") is True)
         self.brightness.setEnabled(led_available)
         self.light_off.setEnabled(led_available)
@@ -489,6 +513,15 @@ class MainWindow(QMainWindow):
         if self.client.connected:
             led_note = "led_ready" if led_available else "led_unavailable"
         self.led_note.setText(self.tr(led_note))
+        offline_available = self.client.connected and self.saved_offline_brightness is not None
+        offline_editable = offline_available and not self.client.offline_light_busy and not self.photo_busy
+        offline_value = self.offline_brightness.value()
+        self.offline_brightness.setEnabled(offline_editable)
+        self.offline_brightness_label.setText(f"{offline_value} %" if offline_available else "—")
+        self.save_offline_light.setEnabled(offline_editable and offline_value != self.saved_offline_brightness)
+        self.save_offline_light.setText(self.tr("saving" if self.client.offline_light_busy else "offline_light_save"))
+        offline_note = "offline_light_note" if offline_available or not self.client.connected else "offline_light_unavailable"
+        self.offline_light_note.setText(self.tr(offline_note))
         capture_note = "capture_demo" if self.demo else "capture_note"
         if self.client.connected and not self.status.get("snapshot_supported"):
             capture_note = "capture_old"
@@ -640,6 +673,7 @@ class MainWindow(QMainWindow):
         else:
             self.camera_ready = False
             self.photo_busy = False
+            self.saved_offline_brightness = None
             self.status = {}
             if self.want_connection:
                 connecting = message in ("Verbindung wird hergestellt …", "Nicht verbunden")
@@ -658,6 +692,11 @@ class MainWindow(QMainWindow):
             return
         self.status = status
         self.camera_ready = status.get("camera_ok", False)
+        previous = self.saved_offline_brightness
+        value = status.get("offline_led_brightness")
+        self.saved_offline_brightness = value if type(value) is int and 0 <= value <= 100 else None
+        if self.saved_offline_brightness is not None and (previous is None or self.offline_brightness.value() == previous):
+            self.offline_brightness.setValue(self.saved_offline_brightness)
         enabled = status.get("led_supported") is True
         if enabled and not self.brightness.isSliderDown() and not self.client._led_busy:
             value = status.get("led_brightness", 0)
@@ -701,8 +740,12 @@ class MainWindow(QMainWindow):
             self.preview.clear("starting")
         self._render_controls()
 
-    def _capture(self):
-        if not self.capture_button.isEnabled() or self.photo_busy or self.address.hasFocus():
+    def _capture(self, *, device_shutter=False):
+        if not self.capture_button.isEnabled() or self.photo_busy:
+            return
+        if device_shutter and (self.demo or self.closing):
+            return
+        if not device_shutter and self.address.hasFocus():
             return
         self.photo_busy = True
         self._render_controls()
@@ -779,6 +822,20 @@ class MainWindow(QMainWindow):
         self.brightness.setValue(0)
         if not self.demo:
             self.client.request_brightness(0)
+
+    def _save_offline_brightness(self):
+        self.client.save_offline_brightness(self.offline_brightness.value())
+        self._render_controls()
+
+    def _offline_light_saved(self, value):
+        self.saved_offline_brightness = value
+        self.offline_brightness.setValue(value)
+        self._render_controls()
+        self._notify("offline_light_saved", value=value)
+
+    def _offline_light_failed(self, message):
+        self._render_controls()
+        self._notify("offline_light_failed", error=True, reason=self.tr.source(message))
 
     def _choose_folder(self):
         folder = QFileDialog.getExistingDirectory(self, self.tr("folder"), str(self.folder))

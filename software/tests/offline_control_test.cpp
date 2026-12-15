@@ -1,5 +1,53 @@
 #include <assert.h>
 #include "../firmware/Otoskop/offline_control.h"
+#include "../firmware/Otoskop/wifi_shutter.h"
+
+static void wifiShutterTest() {
+  const char desktop[33] = "11111111111111111111111111111111";
+  const char other[33] = "22222222222222222222222222222222";
+  WifiShutter shutter;
+  shutter.reset(0, true);
+  assert(!shutter.poll(20, desktop));
+  shutter.sample(50, true); // Boot hold must be released first.
+  assert(!shutter.poll(55, desktop));
+  shutter.sample(60, false);
+  shutter.sample(90, false);
+  shutter.sample(95, true);
+  shutter.sample(102, false);
+  shutter.sample(109, true);
+  shutter.sample(138, true);
+  assert(!shutter.poll(138, desktop));
+  shutter.sample(139, true);
+  assert(!shutter.poll(140, other)); // Only the owner can consume the edge.
+  assert(shutter.poll(141, desktop));
+  shutter.sample(170, true);
+  assert(!shutter.poll(175, desktop)); // Holding does not repeat.
+
+  shutter.clear(); // Capture starts.
+  shutter.sample(190, false);
+  shutter.sample(220, false);
+  shutter.sample(240, true);
+  shutter.sample(270, true);
+  assert(!shutter.poll(290, desktop));
+  shutter.sample(320, true);
+  assert(!shutter.poll(325, desktop)); // No delayed photo after capture.
+
+  shutter.sample(340, false);
+  shutter.sample(370, false);
+  shutter.sample(380, true);
+  shutter.sample(410, true);
+  assert(!shutter.poll(1075, other)); // Expiration drops the original edge.
+  shutter.sample(1095, true);
+  assert(!shutter.poll(1120, other));
+
+  const uint32_t nearWrap = UINT32_MAX - 40;
+  shutter.reset(nearWrap, false);
+  assert(!shutter.poll(nearWrap, desktop));
+  shutter.sample(nearWrap + 30U, false);
+  shutter.sample(nearWrap + 40U, true);
+  shutter.sample(nearWrap + 70U, true);
+  assert(shutter.poll(nearWrap + 71U, desktop));
+}
 
 int main() {
   BootSelector normal(0, false);
@@ -50,4 +98,5 @@ int main() {
   button.update(20530, false, true);
   button.update(20540, true, false);
   assert(!button.update(20570, true, false)); // fault cannot capture
+  wifiShutterTest();
 }

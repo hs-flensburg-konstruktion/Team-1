@@ -1,0 +1,37 @@
+Digital Otoscope 2.1.0 | Licenses and source code
+
+The project's app and firmware source are under the MIT license. See LICENSE
+in software/ in the source archive or in the app's Licenses/Digitales-Otoskop
+directory. The source archive includes the Arduino sketch and build scripts.
+
+Distribution of the desktop app bundled with esptool is subject to GPL v3
+for the combined work. The bundled components retain their own licenses.
+Their license texts are included with the app.
+
+Qt, PySide6-Essentials and Shiboken6 6.10.1 use LGPL v3 in this release.
+Copyright The Qt Company Ltd. and contributors. Qt is dynamically linked.
+The Qt Base, Qt SVG and PySide/Shiboken source archives are included in
+Otoskop-2.1.0-Third-Party-Source.zip. See software/README.md for rebuilding
+the app with a modified Qt build.
+https://doc.qt.io/qt-6.10/licensing.html
+
+esptool 5.1.0 is under GPL v2 or later. Sources for esptool and the bundled
+flash stubs are in the same release download. The esptool package contains
+README files with the individual stub licenses.
+https://github.com/espressif/esptool/tree/v5.1.0
+
+pySerial 3.5 uses the BSD license.
+https://github.com/pyserial/pyserial/tree/v3.5
+
+Python uses the Python Software Foundation License and the other terms
+listed in its license file.
+https://www.python.org/downloads/source/
+
+PyInstaller 6.17.0 uses the GPL with a bootloader exception. COPYING.txt is
+included with the application.
+https://github.com/pyinstaller/pyinstaller/tree/v6.17.0
+
+The ESP firmware binaries include Arduino-ESP32 3.3.11 (LGPL 2.1) and ESP-IDF
+5.5.5 components. The Arduino core source is in the third-party archive.
+For the SDK source and component licenses, see the tagged ESP-IDF source.
+https://github.com/espressif/esp-idf/tree/v5.5.5

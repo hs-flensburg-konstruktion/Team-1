@@ -9,18 +9,20 @@ from PyInstaller.utils.hooks import collect_all, copy_metadata
 source = Path(SPECPATH)
 version = runpy.run_path(str(source / "otoskop" / "__init__.py"))["__version__"]
 is_mac = sys.platform == "darwin"
-license_datas = [(str(file), "Lizenzen") for file in (source / "licenses").glob("*.txt")]
+license_datas = [(str(file), "Licenses") for file in (source / "licenses").glob("*.txt")
+                 if file.name != "HINWEISE.txt"]
+license_datas.append((str(source.parent / "LICENSE"), "Licenses/Digitales-Otoskop"))
 tool_datas, tool_binaries, tool_hidden = collect_all("esptool")
 tool_datas += copy_metadata("esptool", recursive=True)
 firmware_datas = [(str(file), "firmware") for file in (source / "firmware").iterdir()
                  if file.suffix in (".bin", ".json")]
 python_license = Path(sysconfig.get_path("stdlib")) / "LICENSE.txt"
 if python_license.exists():
-    license_datas.append((str(python_license), "Lizenzen/Python"))
+    license_datas.append((str(python_license), "Licenses/Python"))
 pyinstaller = distribution("PyInstaller")
 for file in pyinstaller.files or []:
     if str(file).endswith("licenses/COPYING.txt"):
-        license_datas.append((str(pyinstaller.locate_file(file)), "Lizenzen/PyInstaller"))
+        license_datas.append((str(pyinstaller.locate_file(file)), "Licenses/PyInstaller"))
 a = Analysis(
     [str(source / "main.py")], pathex=[str(source)],
     binaries=tool_binaries,

@@ -14,10 +14,11 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QSettings
 from PySide6.QtGui import QColor, QImage
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QLabel
 from PySide6.QtTest import QTest
 from PySide6.QtCore import Qt
 
+from otoskop import __version__
 from otoskop.app import MainWindow
 from otoskop.client import OtoscopeClient
 
@@ -71,6 +72,9 @@ class DeviceHandler(BaseHTTPRequestHandler):
                 return
             self.send(json.dumps({"camera_ok": state["camera_ok"], "sd_ok": False,
                                   "snapshot_supported": not state["old"], "led_supported": not state["old"],
+                                  "shutter_supported": state["shutter_supported"],
+                                  "offline_led_brightness": state["offline_brightness"],
+                                  "high_res_photo_supported": True, "photo_width": 64, "photo_height": 48,
                                   "led_brightness": state["brightness"], "camera": "Bereit"}).encode())
         elif self.path == "/stream":
             self.send_response(200)
@@ -94,17 +98,34 @@ class DeviceHandler(BaseHTTPRequestHandler):
         state = self.server.state
         url = urlsplit(self.path)
         if url.path == "/snapshot":
+            state["snapshots"] += 1
             time.sleep(state["delay"])
             if state["capture_error"]:
                 self.send(b'{"error":"Kamera beschaeftigt"}', code=503)
             else:
                 self.send(state["photo"], "image/jpeg")
+        elif url.path == "/shutter":
+            session = parse_qs(url.query)["session"][0]
+            state["shutter_polls"].append(session)
+            pressed = state["shutter_edge"] == session
+            if pressed:
+                state["shutter_edge"] = None
+                time.sleep(state["shutter_delay"])
+            self.send(json.dumps({"pressed": pressed}).encode())
         elif url.path == "/led":
             time.sleep(state["delay"])
             value = int(parse_qs(url.query)["brightness"][0])
             state["brightness"] = value
             state["commands"].append(value)
             self.send(json.dumps({"led_brightness": value}).encode())
+        elif url.path == "/offline-led":
+            value = int(parse_qs(url.query)["brightness"][0])
+            state["offline_commands"].append(value)
+            if state["offline_write_error"]:
+                self.send(b'{"error":"NVS error"}', code=500)
+            else:
+                state["offline_brightness"] = value
+                self.send(json.dumps({"offline_led_brightness": value}).encode())
         else:
             self.send(b'{}', code=404)
 
@@ -116,7 +137,10 @@ class ClientTests(unittest.TestCase):
         self.server.stopped = threading.Event()
         self.server.state = dict(bad_status=False, camera_ok=True, old=False,
                                  brightness=0, commands=[], delay=0, capture_error=False,
-                                 photo=JPEG, status_requests=0)
+                                 photo=JPEG, status_requests=0, snapshots=0,
+                                 shutter_supported=False, shutter_edge=None, shutter_delay=0,
+                                 shutter_polls=[], offline_brightness=None, offline_commands=[],
+                                 offline_write_error=False)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
         self.client = OtoscopeClient()
@@ -161,6 +185,79 @@ class ClientTests(unittest.TestCase):
         self.client.last_frame_at -= 3
         self.client.capture()
         self.assertTrue(self.errors)
+        self.assertEqual(self.server.state["shutter_polls"], [])
+
+    def test_device_shutter_saves_one_jpeg_in_the_app_even_with_preview_paused(self):
+        self.client.disconnect_device()
+        state = self.server.state
+        state["shutter_supported"] = True
+        window = MainWindow()
+        self.addCleanup(window.close)
+        with tempfile.TemporaryDirectory() as folder:
+            window.folder = Path(folder)
+            window.address.setText(f"127.0.0.1:{self.server.server_port}")
+            window.live_button.setChecked(False)
+            window.connect_button.click()
+            until(lambda: state["shutter_polls"])
+            self.assertEqual(state["snapshots"], 0)
+            self.assertEqual(window.toolbar.findChild(QLabel, "brand").text(), f"Otoskop {__version__}")
+            state["shutter_edge"] = state["shutter_polls"][-1]
+            until(lambda: window.gallery.count() == 1)
+            polls = len(state["shutter_polls"])
+            until(lambda: len(state["shutter_polls"]) >= polls + 3)
+            self.assertEqual(state["snapshots"], 1)
+            self.assertIsNone(window.client._stream_reply)
+            self.assertEqual([path.read_bytes() for path in window.folder.glob("*.jpg")], [JPEG])
+            window.capture_button.click()
+            until(lambda: window.gallery.count() == 2)
+            self.assertEqual(state["snapshots"], 2)
+
+    def test_shutter_response_crossing_a_manual_capture_is_discarded(self):
+        state = self.server.state
+        state.update(shutter_supported=True, shutter_delay=0.25)
+        self.client.shutter_pressed.connect(self.client.capture)
+        self.client._poll_status()
+        until(lambda: state["shutter_polls"])
+        old_session = state["shutter_polls"][-1]
+        state["shutter_edge"] = old_session
+        until(lambda: state["shutter_edge"] is None)
+        self.client.capture()
+        until(lambda: self.photos)
+        until(lambda: state["shutter_polls"][-1] != old_session)
+        self.assertEqual(state["snapshots"], 1)
+        state["shutter_edge"] = state["shutter_polls"][-1]
+        until(lambda: len(self.photos) == 2)
+
+    def test_offline_brightness_saves_separately_and_is_restored_on_reconnect(self):
+        self.client.disconnect_device()
+        state = self.server.state
+        state.update(offline_brightness=100, offline_write_error=True)
+        window = MainWindow()
+        self.addCleanup(window.close)
+        window.client.set_preview(False)
+        window.address.setText(f"127.0.0.1:{self.server.server_port}")
+        window.connect_button.click()
+        until(lambda: window.offline_brightness.isEnabled())
+        self.assertEqual(window.offline_brightness.value(), 100)
+        self.assertFalse(window.save_offline_light.isEnabled())
+        window.brightness.setValue(67)
+        until(lambda: state["brightness"] == 67)
+        window.offline_brightness.setValue(0)
+        self.assertEqual(state["offline_commands"], [])
+        window.save_offline_light.click()
+        until(lambda: window.message_data[1] == "offline_light_failed")
+        self.assertEqual(window.saved_offline_brightness, 100)
+        state["offline_write_error"] = False
+        window.save_offline_light.click()
+        until(lambda: window.saved_offline_brightness == 0)
+        self.assertEqual(state["offline_commands"], [0, 0])
+        self.assertEqual(state["brightness"], 67)
+        window.connect_button.click()
+        self.assertFalse(window.offline_brightness.isEnabled())
+        window.connect_button.click()
+        until(lambda: window.offline_brightness.isEnabled())
+        self.assertEqual(window.offline_brightness.value(), 0)
+        self.assertFalse(window.save_offline_light.isEnabled())
 
     def test_large_photo_can_take_longer_than_control_timeout_and_resumes_preview(self):
         image = QImage(2048, 1536, QImage.Format.Format_RGB32)

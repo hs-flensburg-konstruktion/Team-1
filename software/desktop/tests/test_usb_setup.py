@@ -4,6 +4,7 @@ import tempfile
 import unittest
 
 from PySide6.QtCore import QObject, QProcess, QSettings, Signal
+from otoskop import __version__
 from otoskop.app import MainWindow
 from otoskop.flash_process import FlashProcess
 from otoskop.usb_setup import USBSetupDialog
@@ -159,7 +160,7 @@ class ProcessTests(unittest.TestCase):
         until(lambda: not runner.busy, timeout=15)
         self.assertEqual(errors, [])
         self.assertEqual(results[0]["esptool_version"], "5.1.0")
-        self.assertEqual(results[0]["firmware_version"], "2.0.0")
+        self.assertEqual(results[0]["firmware_version"], __version__)
         self.assertGreater(results[0]["stub_bytes"], 0)
 
     def test_process_exit_drains_large_logs_and_reports_final_result(self):

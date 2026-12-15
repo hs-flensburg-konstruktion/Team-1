@@ -19,7 +19,9 @@ def main():
     sys.path.insert(0, str(SOURCE))
     from otoskop import __version__
     from otoskop.firmware_bundle import load_bundle
-    load_bundle()  # Never ship a partial or stale/corrupt binary set.
+    bundle = load_bundle()  # Never ship a partial or stale/corrupt binary set.
+    if bundle.manifest["version"] != __version__:
+        raise SystemExit("The app and bundled firmware must have the same version.")
     PyInstaller.__main__.run([
         "--noconfirm", "--clean", "--distpath", str(OUT),
         "--workpath", str(ROOT / "build" / "desktop"),
@@ -34,7 +36,7 @@ def main():
                                           "zip", OUT, "Otoskop"))
     else:
         archive = Path(shutil.make_archive(str(OUT / "Otoskop-Linux"), "gztar", OUT, "Otoskop"))
-    print(f"Fertig: {archive}")
+    print(f"Built {archive}")
 
 
 if __name__ == "__main__":

@@ -55,7 +55,7 @@ TEXT = {
     "disconnect": ("Trennen", "Disconnect"),
     "connection_note": ("Zuerst das Otoskop-WLAN am Computer auswählen.", "First, join the otoscope’s Wi-Fi on your computer."),
     "connection_help": ("So funktioniert die Verbindung", "How to connect your device"),
-    "lighting": ("Beleuchtung", "Lighting"),
+    "lighting": ("WLAN-Beleuchtung", "Wi-Fi lighting"),
     "brightness": ("LED-Helligkeit", "LED brightness"),
     "brightness_a11y": ("LED-Helligkeit in Prozent", "LED brightness in percent"),
     "light_off": ("Ausschalten", "Turn off"),
@@ -63,12 +63,20 @@ TEXT = {
     "led_unavailable": ("LED-Ausgabe nicht verfügbar. Prüfe den Firmwarestand unter „Otoskop einrichten“.", "Lighting unavailable. Check the firmware version under “Set up otoscope”."),
     "led_ready": ("Regelt die angeschlossene Beleuchtung von 0 bis 100 %.", "Controls the connected light from 0 to 100%."),
     "led_demo": ("Der Regler verändert nur das Testbild.", "This slider changes the test image only."),
+    "offline_lighting": ("Offline-Beleuchtung", "Offline lighting"),
+    "offline_brightness_a11y": ("Offline-Beleuchtung in Prozent", "Offline lighting in percent"),
+    "offline_light_note": ("Gilt für Standalone-Fotos nach dem Neustart.", "Applies to standalone photos after restarting."),
+    "offline_light_unavailable": ("Benötigt Firmware 2.1.0 und verfügbaren Gerätespeicher.", "Requires firmware 2.1.0 and available device storage."),
+    "offline_light_save": ("Am Otoskop speichern", "Save to otoscope"),
+    "offline_light_saved": ("Offline-Beleuchtung am Otoskop gespeichert ({value} %).", "Offline lighting saved to the otoscope ({value}%)."),
+    "offline_light_failed": ("Speichern der Offline-Beleuchtung konnte nicht bestätigt werden. {reason}", "Could not confirm that offline lighting was saved. {reason}"),
     "storage": ("Speicherort", "Save location"),
     "folder": ("Ordner wählen", "Choose folder"),
     "open_folder": ("Fotoordner öffnen", "Open photo folder"),
     "capture": ("Foto aufnehmen", "Capture photo"),
     "saving": ("Wird gespeichert …", "Saving …"),
     "capture_tip": ("Leertaste · JPEG im gewählten Ordner speichern", "Space · Save a JPEG to your chosen folder"),
+    "capture_tip_device": ("Leertaste oder Auslösetaster am Otoskop · JPEG im gewählten Ordner speichern", "Space or the otoscope shutter · Save a JPEG to your chosen folder"),
     "capture_note": ("Fotos werden lokal gespeichert", "Photos are saved locally"),
     "capture_resolution": ("Fotos: {width} × {height}\nMaximale Sensorauflösung · lokal gespeichert", "Photos: {width} × {height}\nMaximum sensor resolution · saved locally"),
     "capture_update": ("Für maximale Fotoauflösung die Firmware über „Otoskop einrichten“ aktualisieren", "For maximum photo resolution, update the firmware via “Set up otoscope”"),
@@ -114,7 +122,7 @@ TEXT = {
     "step_3_body": ("Schalte den Demomodus aus. Lass die Geräteadresse auf 192.168.4.1 stehen und klicke auf „Verbinden“. Erlaube bei einer Systemabfrage den Zugriff auf das lokale Netzwerk. Das Livebild startet, sobald die Kamera bereit ist.", "Turn off demo mode. Leave the device address at 192.168.4.1 and click “Connect”. Allow local network access if your system asks. The live view starts when the camera is ready."),
     "step_3_note": ("Es gibt keine zusätzliche Bluetooth-Kopplung. Ein Computer verbindet sich in dieser Version jeweils mit einem Otoskop. Schließe eine parallel geöffnete Browser-Liveansicht.", "There is no separate Bluetooth pairing step. This version connects to one otoscope at a time. Close any live view already open in your browser."),
     "step_4_title": ("Dein erstes Foto aufnehmen", "Capture your first photo"),
-    "step_4_body": ("Wähle einen Fotoordner und klicke auf „Foto aufnehmen“ oder drücke die Leertaste. Das JPEG wird direkt auf deinem Computer gespeichert. Ein Doppelklick auf das Vorschaubild öffnet die Datei.", "Choose a photo folder, then click “Capture photo” or press Space. The JPEG is saved directly to your computer. Double-click its thumbnail to open the file."),
+    "step_4_body": ("Wähle einen Fotoordner und klicke auf „Foto aufnehmen“ oder drücke die Leertaste. Mit Firmware 2.1.0 kannst du auch den Auslösetaster am verbundenen Otoskop drücken. Das JPEG wird direkt auf deinem Computer gespeichert. Ein Doppelklick auf das Vorschaubild öffnet die Datei.", "Choose a photo folder, then click “Capture photo” or press Space. With firmware 2.1.0, you can also press the shutter on the connected otoscope. The JPEG is saved directly to your computer. Double-click its thumbnail to open the file."),
     "step_4_note": ("Die mitgelieferte Firmware steuert die Beleuchtung über D0 (GPIO1). Nach dem Verbinden kannst du mit einer niedrigen Helligkeit anfangen. Im Demomodus ändert der Regler das Testbild.", "The included firmware controls the light through D0 (GPIO1). Once connected, start at a low brightness. In demo mode the slider changes the test image."),
     "copy_wifi": ("Passwort kopieren", "Copy password"),
     "copied": ("Kopiert", "Copied"),
@@ -164,7 +172,7 @@ TEXT.update({
 })
 
 TEXT.update({
-    "step_1_note": ("Beim Laden blinkt die äußere Status-LED alle 5 Sekunden einmal; nach erkanntem Ladeabschluss zweimal. Bei unklarem Signal gibt es keine Vollmeldung. Dafür die Ladeabgriffe gemäß Schaltplan anschließen und Firmware 2.0.0 installieren.", "While charging, the external status LED flashes once every 5 seconds; twice after a confirmed charging completion. An unknown signal never means full. Connect the charging inputs as shown in the schematic and install firmware 2.0.0."),
+    "step_1_note": ("Im Offline-Modus leuchtet die weiße Status-LED bei Bereitschaft dauerhaft. Zwei kurze Blitze bestätigen ein gespeichertes Foto. Ab Firmware 2.0.3 blinkt die LED regelmäßig, sobald der WLAN-Modus bereit ist.", "In offline mode, the white status LED stays on when ready. Two short flashes confirm a saved photo. From firmware 2.0.3 onward, the LED blinks steadily when Wi-Fi mode is ready."),
 })
 
 SOURCE = {
@@ -200,6 +208,9 @@ SOURCE = {
     "Deaktiviert: LED-Verdrahtung und LIGHT_GPIO noch festlegen.": "Lighting is disabled. Configure the LED wiring and LIGHT_GPIO first.",
     "LED-Steuerung beschäftigt.": "Lighting controls are busy.",
     "LED-PWM konnte nicht aktualisiert werden.": "Could not update LED brightness.",
+    "Gerätespeicher nicht verfügbar. Neustart erforderlich.": "Device storage is unavailable. Restart the otoscope.",
+    "Offline-Helligkeit konnte nicht gespeichert werden.": "Could not save offline brightness.",
+    "Ungültige Bestätigung der Offline-Helligkeit.": "Invalid offline brightness confirmation.",
     "Ungültige LED-Helligkeit.": "Invalid LED brightness.",
     "LED-Helligkeit muss zwischen 0 und 100 liegen.": "LED brightness must be between 0 and 100.",
     "brightness muss eine ganze Zahl von 0 bis 100 sein.": "Brightness must be a whole number between 0 and 100.",

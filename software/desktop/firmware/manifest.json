@@ -5,18 +5,20 @@
   "flash_bytes": 8388608,
   "flash_mode": "dio",
   "flash_freq": "80m",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "ssid_prefix": "Otoskop",
   "password": "Otoskop-2026",
   "led_configured": true,
   "source_sha256": {
-    "charge_status.h": "07234441f4a26b446149a0da4d5f867b98b51c9aa6baf7c8f5e7f1820bbd78fb",
     "jpeg_dimensions.h": "4496e23a1e55554be81b7d94eecaa84b4d97c485d5e694862aaff823fac0b40f",
-    "settings.h": "841779c22e723a75cfbd8218537eb54bda0d3e4edfff9e7416efe66c6fb2691c",
-    "Otoskop.ino": "64d0a842b1915779afc1afe6ba08bc16802d13fcaf421e8721a187f78d626d4b",
-    "offline_control.h": "0bd46d8c497993610ec090d858ee6a9e891fcea68e7febff926f079de4aeb83f",
+    "settings.h": "7f37bad6d85040236d5a0ec447ab5fe8579a157d7be6a83abd4ba9e5138d3e2b",
+    "Otoskop.ino": "593cd373c1c239baf7476e5fbbf543b064d57f1a2919bf64379352aa906a37b1",
+    "status_led.h": "3281ac6e9235afb4270695774585333d5e8af3df96f6d2eeee495cb227402936",
+    "wifi_shutter.h": "f9c0a680d91ec08ae19cdfaddd675fd63d953160d9b8599ce39110ab0330a98a",
+    "offline_control.h": "2cdc6ac6e9967d535bc41f4ab55ff7079bb0f120598d669b486d42b68c9041d6",
     "photo_buffer.h": "82001adf306c5dde42c64471a602cdda1b6501e47088c07ea0ceffe6f9975e34",
-    "photo_names.h": "6c6edf66ee78d0c0c5e45af20dfb42d10cca6120836ff9af235884e6fcf8402b"
+    "photo_names.h": "6c6edf66ee78d0c0c5e45af20dfb42d10cca6120836ff9af235884e6fcf8402b",
+    "offline_lighting.h": "f2cb23f09452b40cd606951ddde5c3c2d3f80b64ba0e20224a2b9a046b3ac699"
   },
   "images": [
     {
@@ -40,8 +42,8 @@
     {
       "file": "Otoskop.ino.bin",
       "offset": 65536,
-      "bytes": 1087344,
-      "sha256": "033e4497733b534b36e53cd74836f6a95a7b6d9b261d3c6d9a4e32fb207fb1e3"
+      "bytes": 1076848,
+      "sha256": "78b7065b338fc651514926f5de6f6fa35813274503ee1f1c7b8c1e44d7f56555"
     }
   ]
 }

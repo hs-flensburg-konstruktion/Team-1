@@ -31,8 +31,9 @@ public:
   void reset(uint32_t now, bool pressed) {
     raw_ = stable_ = pressed; changed_ = now; armed_ = false;
   }
+  void disarm() { armed_ = false; }
   bool update(uint32_t now, bool pressed, bool ready) {
-    if (!ready) armed_ = false;
+    if (!ready) disarm();
     if (pressed != raw_) { raw_ = pressed; changed_ = now; }
     if (uint32_t(now - changed_) < 30) return false;
     if (stable_ != raw_) {

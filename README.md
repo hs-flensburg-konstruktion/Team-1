@@ -63,11 +63,16 @@ flowchart LR
 
 1. **Light:** Four white SMD LEDs sit in a light ring directly behind the speculum. They are switched and dimmed by the ESP32 through a MOSFET.
 2. **Image:** The OV3660 camera of the XIAO ESP32-S3 Sense looks through the light ring and the speculum into the ear canal. A black TPU tube ("light shield") keeps stray LED light away from the lens.
-3. **Offline mode (default):** Press the shutter button. The ESP32 switches the light on, takes a full-resolution JPEG (2048 × 1536), saves it to the microSD card and confirms with two flashes of the status LED.
-4. **Wi-Fi mode:** Hold the shutter button while switching on (5 s). The otoscope opens its own Wi-Fi access point. The desktop app (macOS app; Windows source package) shows the live image, saves photos, controls the LED brightness and imports photos from the SD card. SD photos can also be downloaded in a browser at `http://192.168.4.1`.
-5. **Power:** A 14500 Li-ion cell in an AA holder powers the device through the rocker switch. It is charged via the USB-C port of the XIAO.
-
+3. **Offline mode (default).** Press the shutter to save a JPEG to the microSD card. The otoscope uses the saved brightness, and two flashes of the status LED confirm the save.
+4. **Wi-Fi mode.** Hold the shutter for at least five seconds during startup, then release it. Connect to the otoscope's Wi-Fi and open the desktop app. The app shows the live view, controls the lighting and imports SD photos. While the app is connected, the shutter saves a photo directly to the computer.
+5. **Power.** A protected 14500 Li-ion cell powers the XIAO and the LED ring through S1. Hardware Rev. 2.0 uses the onboard USB-C charger. The circuit has no external fuse or separate battery-level or charge-status indicator.
 Software and firmware details: [software/README.md](software/README.md).
+
+## Downloads
+
+- [macOS app for Apple Silicon](https://github.com/hs-flensburg-konstruktion/Team-1/releases/download/v2.1.0/Otoskop-2.1.0-Mac-arm64.zip) — macOS 13 or later, firmware included.
+- [Windows source and build files](https://github.com/hs-flensburg-konstruktion/Team-1/releases/download/v2.1.0/Otoskop-2.1.0-Windows-Source.zip) — source code, startup script and instructions for building the Windows app.
+- [Release notes and all downloads](https://github.com/hs-flensburg-konstruktion/Team-1/releases/tag/v2.1.0).
 
 ## Key features
 
@@ -166,8 +171,9 @@ Detailed task split: [Design rationale – team and task split](Docs/DESIGN_RATI
 |---|---|
 | Hardware design files (CAD, STEP, STL, 3MF, drawings) | [TAPR Open Hardware License v1.0](LICENSE) – inherited from the original [GliaX Otoscope](https://github.com/GliaX/Otoscope), on which this design is based |
 | Documentation and images | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) |
-| Software (`software/`) | Licence of our own code: still to be chosen by the software author. Bundled third-party components keep their licences, see [software/desktop/licenses](software/desktop/licenses/HINWEISE.txt) (Qt / PySide6 under LGPL-3.0) |
-
+| Original electronics design | [CERN-OHL-P-2.0](software/hardware/LICENSE) |
+| Software (`software/`) | [MIT](software/LICENSE) |
+| Bundled libraries and tools | [Third-party notices](software/desktop/licenses/NOTICES.txt) |
 The original Glia otoscope was designed by Frankie Talarico / GliaX. Thank you for publishing it as open hardware.
 
 ## Acknowledgements

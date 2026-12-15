@@ -3,7 +3,7 @@
 # Electronics – overview
 
 The complete schematic, wire list and net list are generated from one source and live with the firmware:
-**[`software/hardware/`](../../software/hardware/README.md)** – schematic [PDF](../../software/hardware/Otoskop_2.0.0_Testaufbau.pdf) / [SVG](../../software/hardware/Otoskop_2.0.0_Testaufbau.svg), [wire list](../../software/hardware/Otoskop_2.0.0_Drahtliste.csv), [net list](../../software/hardware/Otoskop_2.0.0_Netzliste.csv).
+**[`software/hardware/`](../../software/hardware/README.md)** – schematic [PDF](Otoskop_Rev2.0_Schematic.pdf) / [SVG](../../software/hardware/Otoskop_2.0.0_Testaufbau.svg), [wire list](../../software/hardware/Otoskop_2.0.0_Drahtliste.csv), [net list](../../software/hardware/Otoskop_2.0.0_Netzliste.csv).
 This page is an English summary for the mechanical assembly.
 
 ## Block diagram

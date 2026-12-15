@@ -3,7 +3,7 @@
 # Elektronik – Überblick
 
 Der vollständige Schaltplan, die Drahtliste und die Netzliste werden aus einer gemeinsamen Quelle erzeugt und liegen bei der Firmware:
-**[`software/hardware/`](../../software/hardware/README.md)** – Schaltplan [PDF](../../software/hardware/Otoskop_2.0.0_Testaufbau.pdf) / [SVG](../../software/hardware/Otoskop_2.0.0_Testaufbau.svg), [Drahtliste](../../software/hardware/Otoskop_2.0.0_Drahtliste.csv), [Netzliste](../../software/hardware/Otoskop_2.0.0_Netzliste.csv).
+**[`software/hardware/`](../../software/hardware/README.md)** – Schaltplan [PDF](Otoskop_Rev2.0_Schematic.pdf) / [SVG](../../software/hardware/Otoskop_2.0.0_Testaufbau.svg), [Drahtliste](../../software/hardware/Otoskop_2.0.0_Drahtliste.csv), [Netzliste](../../software/hardware/Otoskop_2.0.0_Netzliste.csv).
 Diese Seite fasst das für die mechanische Montage zusammen.
 
 ## Blockschaltbild

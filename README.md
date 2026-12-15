@@ -11,8 +11,12 @@ It adds a camera, LED illumination, a rechargeable battery and Wi-Fi/microSD ima
 </p>
 <p align="center"><em>Final design V9 (renders): complete device and exploded view.</em></p>
 
-<!-- Photo of the real prototype: add Images/prototype_photo.jpg and uncomment the next line -->
-<!-- ![Final prototype](Images/prototype_photo.jpg) -->
+<p align="center">
+  <img src="Images/prototype/prototype_side.jpg" alt="Printed prototype" height="380">
+  <img src="Images/prototype/back_cover_and_button.jpg" alt="Printed prototype" height="380">
+  <img src="Images/prototype/open_head_detail.jpg" alt="Printed prototype" height="380">
+</p>
+<p align="center">*The printed prototype: assembled, back with status LED and shutter button, head opened.*</p>
 
 > **University prototype** (Konstruktion 3, Winter term 2026/27, Prof. Dr.-Ing. Manuel Moritz). Not a medical device. Not approved for examining patients.
 

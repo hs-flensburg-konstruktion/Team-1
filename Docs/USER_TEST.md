@@ -2,24 +2,56 @@
 
 # User test
 
-Two test rounds: an **internal test** by the team during development and an **external test** with people who had never seen the device (Maker fair, 15.12.2026).
+<p align="center">
+  <img src="../Images/user_test/tester_at_ear.jpg" alt="Tim looks into Nick's ear with the otoscope" height="360">
+  <img src="../Images/user_test/live_view_on_laptop.jpg" alt="Live image on the laptop" height="360">
+  <img src="../Images/user_test/live_image_overexposed.jpg" alt="Live image in the app" height="360">
+</p>
 
-> **Safety:** the otoscope is not a medical device. Test it on objects or an ear model; never put it into another person's ear.
+▶️ **Video:** [user_test_clip.mp4](../Images/user_test/user_test_clip.mp4) (78 s, highlights of the 3-minute recording)
 
 ## 1. Test setup
 
-| | Internal test | External test (Maker fair) |
-|---|---|---|
-| Date | 24.11.2026 (electronics), 01.–14.12.2026 (prints V5–V9) | 15.12.2026 |
-| Device | Electronics test setup 2.0.0; printed housings V5–V9 | Prototype V9 |
-| Testers | Team (Nick Roschat, Rasmus Ladewig, Ahmad Ayoub) | _to be filled in: number of testers, background (e.g. students, staff, visitors)_ |
-| Object | Printed text and objects at ≈ 6 cm | _to be filled in (e.g. ear model, printed "ear drum" target)_ |
-| Tasks | Switch on, take an offline photo, start Wi-Fi mode, import photos, assemble and disassemble the housing | 1. Switch on · 2. Put on a speculum · 3. Take a photo of the "ear drum" · 4. Open the head unit (bayonet) and close it again · 5. Tell us what you would change |
-| Observation | Notes, photos, firmware log | Think-aloud, notes by one team member, short questionnaire (1–5) |
+| | |
+|---|---|
+| Date | 14.12.2026, HS Flensburg |
+| Tester | **Tim** – fellow student, not part of the team, first time with the device, **no instructions** |
+| Test subject | Nick Roschat (team member, agreed to the test) |
+| Device | Printed prototype (all black), firmware in Wi-Fi mode, desktop app on a MacBook Air |
+| Task | "Look into Nick's ear and take a photo." Find out how to change the light. |
+| Observation | Video recording (3:12 min), verbal feedback from the tester |
 
-## 2. Results of the internal test
+## 2. Results
 
-### What works
+| Task | Result |
+|---|:---:|
+| Understand how to hold and use the otoscope | ✅ immediately |
+| Look into the ear and follow the live image on the laptop | ✅ |
+| Find the brightness control for the light | ✅ without help |
+| Take photos | ✅ without help (5 photos in the app) |
+| Handling: "lies well in the hand" | ✅ |
+| Image quality | ❌ over-exposed: bright disc, LED reflections, ear drum not recognisable |
+
+**Summary:** Tim understood interface and hardware right away and rated everything as good – except the image itself.
+
+**What worked:** intuitive handling, comfortable grip, live image over Wi-Fi, light control and photo button in the app.
+
+**Stumbling blocks:**
+- **Image quality:** the live image shows the bright speculum opening and the four LEDs as reflections; the ear canal is not visible. Same finding as in the internal test (I1).
+- **Two people needed:** one person holds the otoscope, a second one holds the laptop with the live image.
+
+## 3. Consequences
+
+| Finding | Change |
+|---|---|
+| Over-exposed image, LED reflections | TPU light shield "Schnuffi" (V9.4), own black specula (V9.5), lens refocused to ≈ 6 cm, fixed exposure in firmware → [ISSUES_V2 #1, #2](ISSUES_V2.md) |
+| Ear drum too small / not sharp | Telephoto optics (M12 lens) for V2.0 → [ISSUES_V2 #1](ISSUES_V2.md) |
+| Second person holds the laptop | Use the shutter button on the device and a laptop on a stand or table; later a phone app |
+| Handling, interface | Keep as is – rated good |
+
+## 4. Internal test (team, 24.11.–14.12.2026)
+
+### What worked
 
 - Firmware 2.0.0 installs from the macOS app; camera (OV3660, 2048 × 1536) and 8 MB PSRAM are detected.
 - **Offline mode:** button press → light on → JPEG on microSD → two flashes. Works on battery.
@@ -36,25 +68,8 @@ Two test rounds: an **internal test** by the team during development and an **ex
 | I4 | microSD card not recognised | Card format | One FAT32 partition – documented |
 | I5 | Wi-Fi start sequence not intuitive (hold button, switch on, hold 5 s, release) | Only one button | Explained in the manual; → [ISSUES_V2 #9](ISSUES_V2.md) |
 
-## 3. Results of the external test
+## 5. Safety
 
-_To be filled in after the Maker fair (15.12.2026)._
+The otoscope is not a medical device. Test it only on objects, an ear model or adults who agree to it, with a clean speculum, and never push it deep into the ear canal.
 
-| | Result |
-|---|---|
-| Testers | _n = …_ |
-| Could switch on without help | _… of …_ |
-| Took a sharp photo without help | _… of …_ |
-| Opened and closed the bayonet without help | _… of …_ |
-| Average rating "easy to hold with one hand" (1–5) | _…_ |
-| Average rating "image quality" (1–5) | _…_ |
-
-**What worked:** _…_
-
-**Stumbling blocks:** _…_
-
-**Quotes:** _…_
-
-## 4. Consequences
-
-Everything we would change for version 2.0 is tracked in **[ISSUES_V2.md](ISSUES_V2.md)** (and as GitHub Issues with the label `V2.0`).
+Everything we would change for version 2.0 is tracked in **[ISSUES_V2.md](ISSUES_V2.md)**.

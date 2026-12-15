@@ -2,24 +2,56 @@
 
 # Nutzertest
 
-Zwei Testrunden: ein **interner Test** durch das Team während der Entwicklung und ein **externer Test** mit Personen, die das Gerät vorher nicht kannten (Maker-Messe, 15.12.2026).
+<p align="center">
+  <img src="../Images/user_test/tester_at_ear.jpg" alt="Tim schaut mit dem Otoskop in Nicks Ohr" height="360">
+  <img src="../Images/user_test/live_view_on_laptop.jpg" alt="Livebild auf dem Laptop" height="360">
+  <img src="../Images/user_test/live_image_overexposed.jpg" alt="Livebild in der App" height="360">
+</p>
 
-> **Sicherheit:** Das Otoskop ist kein Medizinprodukt. Nur an Gegenständen oder einem Ohrmodell testen; niemals in das Ohr einer anderen Person einführen.
+▶️ **Video:** [user_test_clip.mp4](../Images/user_test/user_test_clip.mp4) (78 s, Ausschnitte aus der 3-minütigen Aufnahme)
 
 ## 1. Testaufbau
 
-| | Interner Test | Externer Test (Maker-Messe) |
-|---|---|---|
-| Datum | 24.11.2026 (Elektronik), 01.–14.12.2026 (Drucke V5–V9) | 15.12.2026 |
-| Gerät | Elektronik-Testaufbau 2.0.0; gedruckte Gehäuse V5–V9 | Prototyp V9 |
-| Testpersonen | Team (Nick Roschat, Rasmus Ladewig, Ahmad Ayoub) | _noch eintragen: Anzahl, Hintergrund (z. B. Studierende, Mitarbeitende, Besucher)_ |
-| Objekt | Gedruckter Text und Gegenstände in ≈ 6 cm Abstand | _noch eintragen (z. B. Ohrmodell, gedrucktes „Trommelfell“)_ |
-| Aufgaben | Einschalten, Offline-Foto aufnehmen, WLAN-Modus starten, Fotos importieren, Gehäuse montieren und demontieren | 1. Einschalten · 2. Ohrtrichter aufsetzen · 3. Foto vom „Trommelfell“ aufnehmen · 4. Kopfeinheit öffnen (Bajonett) und wieder schließen · 5. Sagen, was man ändern würde |
-| Beobachtung | Notizen, Fotos, Firmware-Log | Lautes Denken, Notizen durch ein Teammitglied, kurzer Fragebogen (1–5) |
+| | |
+|---|---|
+| Datum | 14.12.2026, HS Flensburg |
+| Tester | **Tim** – Kommilitone, nicht im Team, hatte das Gerät noch nie in der Hand, **keine Einweisung** |
+| Testperson | Nick Roschat (Teammitglied, mit dem Test einverstanden) |
+| Gerät | Gedruckter Prototyp (komplett schwarz), Firmware im WLAN-Modus, Desktop-App auf einem MacBook Air |
+| Aufgabe | „Schau Nick ins Ohr und mach ein Foto.“ Herausfinden, wie man das Licht verändert. |
+| Beobachtung | Videoaufnahme (3:12 min), mündliches Feedback des Testers |
 
-## 2. Ergebnisse des internen Tests
+## 2. Ergebnisse
 
-### Was funktioniert
+| Aufgabe | Ergebnis |
+|---|:---:|
+| Verstehen, wie man das Otoskop hält und benutzt | ✅ sofort |
+| Ins Ohr schauen und dem Livebild auf dem Laptop folgen | ✅ |
+| Helligkeitsregler für das Licht finden | ✅ ohne Hilfe |
+| Fotos aufnehmen | ✅ ohne Hilfe (5 Fotos in der App) |
+| Handhabung: „liegt gut in der Hand“ | ✅ |
+| Bildqualität | ❌ überbelichtet: helle Scheibe, LED-Reflexe, Trommelfell nicht erkennbar |
+
+**Zusammenfassung:** Tim kam mit Bedienoberfläche und Hardware sofort klar und hat alles als gut bewertet – bis auf das Bild selbst.
+
+**Was funktioniert hat:** intuitive Bedienung, angenehmer Griff, Livebild per WLAN, Lichtregler und Foto-Button in der App.
+
+**Stolpersteine:**
+- **Bildqualität:** Das Livebild zeigt die helle Trichteröffnung und die vier LEDs als Reflexe; der Gehörgang ist nicht zu sehen. Gleicher Befund wie im internen Test (I1).
+- **Zwei Personen nötig:** Eine Person hält das Otoskop, eine zweite den Laptop mit dem Livebild.
+
+## 3. Konsequenzen
+
+| Befund | Änderung |
+|---|---|
+| Überbelichtetes Bild, LED-Reflexe | TPU-Streulichtblende „Schnuffi“ (V9.4), eigene schwarze Ohrtrichter (V9.5), Objektiv auf ≈ 6 cm nachfokussiert, feste Belichtung in der Firmware → [ISSUES_V2 Nr. 1, 2](ISSUES_V2_de.md) |
+| Trommelfell zu klein / unscharf | Tele-Optik (M12-Objektiv) für V2.0 → [ISSUES_V2 Nr. 1](ISSUES_V2_de.md) |
+| Zweite Person hält den Laptop | Auslöser am Gerät nutzen und Laptop auf Ständer oder Tisch; später eine Smartphone-App |
+| Handhabung, Bedienoberfläche | Beibehalten – gut bewertet |
+
+## 4. Interner Test (Team, 24.11.–14.12.2026)
+
+### Was funktioniert hat
 
 - Firmware 2.0.0 lässt sich aus der macOS-App installieren; Kamera (OV3660, 2048 × 1536) und 8 MB PSRAM werden erkannt.
 - **Offline-Modus:** Tastendruck → Licht an → JPEG auf microSD → zweimal Blinken. Funktioniert mit Akku.
@@ -36,25 +68,8 @@ Zwei Testrunden: ein **interner Test** durch das Team während der Entwicklung u
 | I4 | microSD-Karte nicht erkannt | Kartenformat | Eine FAT32-Partition – dokumentiert |
 | I5 | Startablauf für WLAN nicht intuitiv (Taster halten, einschalten, 5 s halten, loslassen) | Nur ein Taster | In der Anleitung erklärt; → [ISSUES_V2 Nr. 9](ISSUES_V2_de.md) |
 
-## 3. Ergebnisse des externen Tests
+## 5. Sicherheit
 
-_Wird nach der Maker-Messe (15.12.2026) eingetragen._
+Das Otoskop ist kein Medizinprodukt. Nur an Gegenständen, einem Ohrmodell oder einverstandenen Erwachsenen testen, mit sauberem Ohrtrichter, und nie tief in den Gehörgang schieben.
 
-| | Ergebnis |
-|---|---|
-| Testpersonen | _n = …_ |
-| Konnten ohne Hilfe einschalten | _… von …_ |
-| Haben ohne Hilfe ein scharfes Foto aufgenommen | _… von …_ |
-| Haben das Bajonett ohne Hilfe geöffnet und geschlossen | _… von …_ |
-| Durchschnittliche Bewertung „gut mit einer Hand zu halten“ (1–5) | _…_ |
-| Durchschnittliche Bewertung „Bildqualität“ (1–5) | _…_ |
-
-**Was funktioniert hat:** _…_
-
-**Stolpersteine:** _…_
-
-**Zitate:** _…_
-
-## 4. Konsequenzen
-
-Alles, was wir für Version 2.0 ändern würden, steht in **[ISSUES_V2_de.md](ISSUES_V2_de.md)** (und als GitHub-Issues mit dem Label `V2.0`).
+Alles, was wir für Version 2.0 ändern würden, steht in **[ISSUES_V2_de.md](ISSUES_V2_de.md)**.

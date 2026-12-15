@@ -11,8 +11,12 @@ Es ergänzt das Glia-Design um Kamera, LED-Beleuchtung, Akku sowie Bildspeicheru
 </p>
 <p align="center"><em>Finales Design V9 (Renderings): Gesamtgerät und Explosionsansicht.</em></p>
 
-<!-- Foto des echten Prototyps: Images/prototype_photo.jpg ablegen und die nächste Zeile einkommentieren -->
-<!-- ![Fertiger Prototyp](Images/prototype_photo.jpg) -->
+<p align="center">
+  <img src="Images/prototype/prototype_side.jpg" alt="Gedruckter Prototyp" height="380">
+  <img src="Images/prototype/back_cover_and_button.jpg" alt="Gedruckter Prototyp" height="380">
+  <img src="Images/prototype/open_head_detail.jpg" alt="Gedruckter Prototyp" height="380">
+</p>
+<p align="center">*Der gedruckte Prototyp: montiert, Rückseite mit Status-LED und Auslöser, geöffneter Kopf.*</p>
 
 > **Hochschulprototyp** (Konstruktion 3, Wintersemester 2026/27, Prof. Dr.-Ing. Manuel Moritz). Kein Medizinprodukt. Nicht zur Untersuchung von Patienten zugelassen.
 

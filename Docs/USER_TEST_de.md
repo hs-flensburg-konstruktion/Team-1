@@ -16,7 +16,7 @@
 |---|---|
 | Datum | 14.12.2026, HS Flensburg |
 | Tester | **Tim** – Kommilitone, nicht im Team, hatte das Gerät noch nie in der Hand, **keine Einweisung** |
-| Testperson | Nick Roschat (Teammitglied, mit dem Test einverstanden) |
+| Testperson | Nick (Kommilitone, nicht im Team) |
 | Gerät | Gedruckter Prototyp (komplett schwarz), Firmware im WLAN-Modus, Desktop-App auf einem MacBook Air |
 | Aufgabe | „Schau Nick ins Ohr und mach ein Foto.“ Herausfinden, wie man das Licht verändert. |
 | Beobachtung | Videoaufnahme (3:12 min), mündliches Feedback des Testers |
